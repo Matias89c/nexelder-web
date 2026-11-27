@@ -1,0 +1,356 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import Phone from './Phone.astro';
+import PlayBadge from './PlayBadge.astro';
+import ArticleCard from './ArticleCard.astro';
+import { t, blogPath, PANEL_URL, PRIVACY_URL, type Lang } from '../i18n';
+import type { Shot } from '../assets/shots';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  lang: Lang;
+  latest: CollectionEntry<'articles'>[];
+}
+const { lang, latest } = Astro.props;
+const ui = t(lang);
+
+const whatIcons: IconName[] = ['layout', 'shield', 'users'];
+const whoIcons: IconName[] = ['user', 'heart', 'sliders', 'eye'];
+const problemIcons: IconName[] = ['layout', 'phone', 'alert', 'activity', 'pill', 'robot', 'lock', 'volume'];
+const featureIcons: IconName[] = ['phone', 'message', 'camera', 'sun', 'calendar', 'radio', 'game', 'robot', 'pin', 'folder', 'sliders', 'globe'];
+const safetyIcons: IconName[] = ['activity', 'phone', 'volume'];
+const familyIcons: IconName[] = ['pin', 'activity', 'bell', 'phone'];
+const privacyIcons: IconName[] = ['user', 'ban', 'eyeOff', 'key'];
+/** The spoken part of «…»: what it does. */
+const quote = (b: string) => b.split(':')[0].replace(/[«»“”„"]/g, '').trim();
+const shots: Shot[] = ['inicio', 'apps', 'juegos', 'calendario', 'radio'];
+---
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{ui.hero.eyebrow}</p>
+      <h1 class="display">{ui.hero.titleA} <span class="grad">{ui.hero.titleB}</span></h1>
+      <p class="lead">{ui.hero.lead}</p>
+      <div class="hero-ctas">
+        <PlayBadge lang={lang} large />
+        <a class="btn btn-ghost" href="#what">{ui.hero.more}<Icon name="arrow" size={18} /></a>
+      </div>
+      <ul class="chips">
+        {ui.hero.chips.map((c) => <li><Icon name="check" size={16} />{c}</li>)}
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <Phone shot="inicio" alt={ui.hero.shotAlt} eager width={340} class="phone-hero" />
+      <div class="float-card card-sos" aria-hidden="true">
+        <span class="fc-icon sos"><Icon name="alert" size={20} /></span>
+        <span><strong>{ui.hero.cardSos}</strong><small>{ui.hero.cardSosSub}</small></span>
+      </div>
+      <div class="float-card card-pill" aria-hidden="true">
+        <span class="fc-icon pill"><Icon name="bell" size={20} /></span>
+        <span><strong>{ui.hero.cardPill}</strong><small>{ui.hero.cardPillSub}</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What it is -->
+<section id="what" class="section">
+  <div class="wrap narrow center" data-reveal>
+    <p class="kicker">{ui.what.kicker}</p>
+    <h2 class="h2">{ui.what.title}</h2>
+    <p class="lead">{ui.what.text}</p>
+  </div>
+  <div class="wrap grid-3">
+    {
+      ui.what.points.map((p, i) => (
+        <article class="card glass" data-reveal>
+          <span class="tile"><Icon name={whatIcons[i]} /></span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Who it is for -->
+<section id="who" class="section tint">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{ui.who.kicker}</p>
+      <h2 class="h2">{ui.who.title}</h2>
+    </div>
+    <div class="grid-4">
+      {
+        ui.who.items.map((w, i) => (
+          <article class="card" data-reveal>
+            <span class="tile soft"><Icon name={whoIcons[i]} /></span>
+            <h3>{w.t}</h3>
+            <p>{w.d}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Problems and solutions -->
+<section id="solutions" class="section">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <p class="kicker">{ui.problems.kicker}</p>
+      <h2 class="h2">{ui.problems.title}</h2>
+      <p class="lead">{ui.problems.lead}</p>
+    </div>
+    <ul class="ps-list">
+      {
+        ui.problems.items.map((x, i) => (
+          <li class="ps" data-reveal>
+            <span class="tile"><Icon name={problemIcons[i]} /></span>
+            <div class="ps-body">
+              <p class="ps-problem"><span class="tag">{ui.problems.problem}</span>{x.p}</p>
+              <h3><span class="tag ok">{ui.problems.solution}</span>{x.s}</h3>
+              <p>{x.d}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="section dark">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <p class="kicker">{ui.features.kicker}</p>
+      <h2 class="h2">{ui.features.title}</h2>
+    </div>
+    <div class="grid-features">
+      {
+        ui.features.items.map((f, i) => (
+          <article class="feature" data-reveal>
+            <span class="tile glow"><Icon name={featureIcons[i]} /></span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="section">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <p class="kicker">{ui.gallery.kicker}</p>
+      <h2 class="h2">{ui.gallery.title}</h2>
+      <p class="lead">{ui.gallery.lead}</p>
+    </div>
+  </div>
+  <ul class="gallery" tabindex="0" aria-label={ui.gallery.title}>
+    {
+      ui.gallery.shots.map((s, i) => (
+        <li>
+          <figure>
+            <Phone shot={shots[i]} alt={s.alt} width={260} />
+            <figcaption>{s.cap}</figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Safety -->
+<section id="safety" class="section tint">
+  <div class="wrap split">
+    <div data-reveal>
+      <p class="kicker">{ui.safety.kicker}</p>
+      <h2 class="h2">{ui.safety.title}</h2>
+      <p class="lead">{ui.safety.lead}</p>
+      <ol class="steps">
+        {
+          ui.safety.steps.map((s, i) => (
+            <li>
+              <span class="step-n">{i + 1}</span>
+              <div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="stack" data-reveal>
+      <div class="sos-visual" aria-hidden="true">
+        <span class="sos-ring"></span><span class="sos-ring r2"></span>
+        <span class="sos-btn">SOS</span>
+      </div>
+      {
+        ui.safety.extra.map((x, i) => (
+          <div class="card row">
+            <span class="tile soft"><Icon name={safetyIcons[i]} /></span>
+            <div>
+              <h3>{x.t}</h3>
+              <p>{x.d}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="wrap"><p class="note" role="note"><Icon name="alert" size={18} />{ui.safety.note}</p></div>
+</section>
+
+<!-- Robi -->
+<section id="robi" class="section">
+  <div class="wrap split reverse">
+    <div class="robi-visual" data-reveal aria-hidden="true">
+      <div class="robi-face">
+        <span class="eye"></span><span class="eye"></span>
+        <span class="mouth"></span>
+      </div>
+      <div class="bubble b1">{quote(ui.robi.bullets[0])}</div>
+      <div class="bubble b2">{quote(ui.robi.bullets[2])}</div>
+    </div>
+    <div data-reveal>
+      <p class="kicker">{ui.robi.kicker}</p>
+      <h2 class="h2">{ui.robi.title}</h2>
+      <p class="lead">{ui.robi.text}</p>
+      <ul class="checks">
+        {ui.robi.bullets.map((b) => <li><Icon name="check" size={20} />{b}</li>)}
+      </ul>
+      <p class="small muted">{ui.robi.note}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Family -->
+<section id="family" class="section dark">
+  <div class="wrap split">
+    <div data-reveal>
+      <p class="kicker">{ui.family.kicker}</p>
+      <h2 class="h2">{ui.family.title}</h2>
+      <p class="lead">{ui.family.text}</p>
+      <a class="btn btn-light" href={PANEL_URL} rel="nofollow">{ui.family.panelCta}<Icon name="arrow" size={18} /></a>
+      <p class="small muted-light">{ui.family.panelNote}</p>
+    </div>
+    <div class="grid-2" data-reveal>
+      {
+        ui.family.bullets.map((b, i) => (
+          <article class="feature">
+            <span class="tile glow"><Icon name={familyIcons[i]} /></span>
+            <h3>{b.t}</h3>
+            <p>{b.d}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section id="privacy" class="section">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <p class="kicker">{ui.privacy.kicker}</p>
+      <h2 class="h2">{ui.privacy.title}</h2>
+    </div>
+    <div class="grid-4">
+      {
+        ui.privacy.items.map((p, i) => (
+          <article class="card center" data-reveal>
+            <span class="tile soft"><Icon name={privacyIcons[i]} /></span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="center"><a class="link" href={PRIVACY_URL}>{ui.privacy.link}<Icon name="chevron" size={16} /></a></p>
+  </div>
+</section>
+
+<!-- Getting started -->
+<section id="start" class="section tint">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <p class="kicker">{ui.start.kicker}</p>
+      <h2 class="h2">{ui.start.title}</h2>
+    </div>
+    <ol class="grid-3 start">
+      {
+        ui.start.steps.map((s, i) => (
+          <li class="card" data-reveal>
+            <span class="step-n big">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="wrap narrow">
+    <div class="section-head center" data-reveal>
+      <p class="kicker">{ui.faq.kicker}</p>
+      <h2 class="h2">{ui.faq.title}</h2>
+    </div>
+    <div class="faq">
+      {
+        ui.faq.items.map((f, i) => (
+          <details open={i === 0}>
+            <summary>
+              <h3>{f.q}</h3>
+              <Icon name="chevron" size={20} class="faq-chev" />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Latest articles -->
+{
+  latest.length > 0 && (
+    <section id="articles" class="section tint">
+      <div class="wrap">
+        <div class="section-head row-head" data-reveal>
+          <div>
+            <p class="kicker">{ui.latest.kicker}</p>
+            <h2 class="h2">{ui.latest.title}</h2>
+          </div>
+          <a class="link" href={blogPath(lang)}>
+            {ui.latest.all}
+            <Icon name="chevron" size={16} />
+          </a>
+        </div>
+        <div class="grid-3">
+          {latest.map((a) => (
+            <ArticleCard lang={lang} entry={a} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- Final call to action -->
+<section class="section cta-final">
+  <div class="wrap narrow center" data-reveal>
+    <h2 class="h2">{ui.final.title}</h2>
+    <p class="lead">{ui.final.text}</p>
+    <PlayBadge lang={lang} large />
+  </div>
+</section>

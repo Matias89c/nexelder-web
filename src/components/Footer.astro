@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import PlayBadge from './PlayBadge.astro';
+import { LANGS, LANG_LIST, t, homePath, blogPath, PANEL_URL, PRIVACY_URL, TERMS_URL, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: Partial<Record<Lang, string>>;
+}
+const { lang, alternates } = Astro.props;
+const ui = t(lang);
+const home = homePath(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href={home}><Logo size={36} /><span>NexElder</span></a>
+      <p>{ui.footer.tagline}</p>
+      <PlayBadge lang={lang} />
+    </div>
+    <nav aria-label={ui.footer.product}>
+      <h2>{ui.footer.product}</h2>
+      <a href={`${home}#what`}>{ui.nav.what}</a>
+      <a href={`${home}#features`}>{ui.nav.features}</a>
+      <a href={`${home}#safety`}>{ui.nav.safety}</a>
+      <a href={`${home}#faq`}>{ui.nav.faq}</a>
+      <a href={blogPath(lang)}>{ui.nav.articles}</a>
+    </nav>
+    <nav aria-label={ui.footer.legal}>
+      <h2>{ui.footer.legal}</h2>
+      <a href={PRIVACY_URL}>{ui.footer.privacy}</a>
+      <a href={TERMS_URL}>{ui.footer.terms}</a>
+      <a href={PANEL_URL} rel="nofollow">{ui.footer.panel}</a>
+      <a href={`${LANGS[lang].prefix ? `/${LANGS[lang].prefix}` : ''}/rss.xml`}>{ui.footer.rss}</a>
+    </nav>
+    <nav aria-label={ui.nav.language}>
+      <h2>{ui.nav.language}</h2>
+      {
+        LANG_LIST.map((l) => (
+          <a href={alternates[l] ?? homePath(l)} hreflang={LANGS[l].hreflang} lang={LANGS[l].hreflang} aria-current={l === lang ? 'true' : undefined}>
+            {LANGS[l].name}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {year} NexElder</p>
+    <p>{ui.footer.disclaimer}</p>
+  </div>
+</footer>

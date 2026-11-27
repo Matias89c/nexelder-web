@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/cuidador", "destination": "/cuidador/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/cuidador/", "destination": "https://nexelder-cuidador.vercel.app/" },
+    { "source": "/cuidador/:path*", "destination": "https://nexelder-cuidador.vercel.app/:path*" },
+    { "source": "/privacidad.html", "destination": "https://nexelder-cuidador.vercel.app/privacidad.html" },
+    { "source": "/condiciones.html", "destination": "https://nexelder-cuidador.vercel.app/condiciones.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

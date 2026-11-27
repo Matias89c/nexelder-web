@@ -1,0 +1,154 @@
+---
+// Every page of the site: the home, the articles list and each article, in every language.
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import Blog from '../components/Blog.astro';
+import ArticlePage from '../components/ArticlePage.astro';
+import { LANG_LIST, LANGS, t, homePath, blogPath, PLAY_URL, type Lang } from '../i18n';
+import { allArticles, langOf, slugOf, translationsOf, urlOf, type Article } from '../lib/articles';
+
+type Page =
+  | { kind: 'home'; lang: Lang }
+  | { kind: 'blog'; lang: Lang }
+  | { kind: 'article'; lang: Lang; slug: string };
+
+export async function getStaticPaths() {
+  const articles = await allArticles();
+  const strip = (p: string) => p.replace(/^\/|\/$/g, '') || undefined;
+  return [
+    ...LANG_LIST.map((lang) => ({ params: { path: strip(homePath(lang)) }, props: { page: { kind: 'home', lang } } })),
+    ...LANG_LIST.map((lang) => ({ params: { path: strip(blogPath(lang)) }, props: { page: { kind: 'blog', lang } } })),
+    ...articles.map((a) => ({
+      params: { path: strip(urlOf(a)) },
+      props: { page: { kind: 'article', lang: langOf(a), slug: slugOf(a) } },
+    })),
+  ];
+}
+
+const { page } = Astro.props as { page: Page };
+const lang = page.lang;
+const ui = t(lang);
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const all = await allArticles();
+const mine = all.filter((a) => langOf(a) === lang);
+
+const org = {
+  '@type': 'Organization',
+  '@id': abs('/#org'),
+  name: 'NexElder',
+  url: abs('/'),
+  logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
+  sameAs: [PLAY_URL],
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': abs('/#website'),
+  url: abs('/'),
+  name: 'NexElder',
+  publisher: { '@id': abs('/#org') },
+  inLanguage: LANG_LIST.map((l) => LANGS[l].hreflang),
+};
+const crumb = (items: { name: string; path: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
+});
+
+let title = '';
+let description = '';
+let alternates: Partial<Record<Lang, string>> = {};
+let jsonld: object[] = [org, website];
+let article: Article | undefined;
+let type: 'website' | 'article' = 'website';
+
+if (page.kind === 'home') {
+  title = ui.meta.title;
+  description = ui.meta.description;
+  alternates = Object.fromEntries(LANG_LIST.map((l) => [l, homePath(l)]));
+  jsonld.push(
+    {
+      '@type': 'MobileApplication',
+      '@id': abs(`${homePath(lang)}#app`),
+      name: 'NexElder',
+      description: ui.meta.description,
+      operatingSystem: 'Android 9+',
+      applicationCategory: 'LifestyleApplication',
+      installUrl: PLAY_URL,
+      downloadUrl: PLAY_URL,
+      image: abs('/icon-512.png'),
+      screenshot: abs('/og.png'),
+      inLanguage: LANG_LIST.map((l) => LANGS[l].hreflang),
+      publisher: { '@id': abs('/#org') },
+      featureList: ui.features.items.map((f) => f.t),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': abs(`${homePath(lang)}#faq`),
+      inLanguage: LANGS[lang].hreflang,
+      mainEntity: ui.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  );
+} else if (page.kind === 'blog') {
+  title = ui.blog.title;
+  description = ui.blog.description;
+  alternates = Object.fromEntries(LANG_LIST.map((l) => [l, blogPath(l)]));
+  jsonld.push(
+    {
+      '@type': 'Blog',
+      '@id': abs(`${blogPath(lang)}#blog`),
+      url: abs(blogPath(lang)),
+      name: ui.blog.h1,
+      description,
+      inLanguage: LANGS[lang].hreflang,
+      publisher: { '@id': abs('/#org') },
+      blogPost: mine.map((a) => ({ '@type': 'BlogPosting', headline: a.data.title, url: abs(urlOf(a)), datePublished: a.data.date.toISOString() })),
+    },
+    crumb([
+      { name: ui.blog.home, path: homePath(lang) },
+      { name: ui.blog.h1, path: blogPath(lang) },
+    ])
+  );
+} else {
+  article = mine.find((a) => slugOf(a) === page.slug)!;
+  type = 'article';
+  title = `${article.data.title} · NexElder`;
+  description = article.data.description;
+  alternates = translationsOf(article, all);
+  jsonld.push(
+    {
+      '@type': 'BlogPosting',
+      '@id': abs(`${urlOf(article)}#article`),
+      mainEntityOfPage: abs(urlOf(article)),
+      headline: article.data.title,
+      description: article.data.description,
+      datePublished: article.data.date.toISOString(),
+      dateModified: (article.data.updated ?? article.data.date).toISOString(),
+      inLanguage: LANGS[lang].hreflang,
+      keywords: article.data.tags.join(', '),
+      image: abs('/og.png'),
+      author: { '@id': abs('/#org') },
+      publisher: { '@id': abs('/#org') },
+    },
+    crumb([
+      { name: ui.blog.home, path: homePath(lang) },
+      { name: ui.blog.h1, path: blogPath(lang) },
+      { name: article.data.title, path: urlOf(article) },
+    ])
+  );
+}
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={alternates}
+  type={type}
+  jsonld={jsonld}
+  published={article?.data.date}
+  updated={article?.data.updated ?? article?.data.date}
+>
+  {page.kind === 'home' && <Home lang={lang} latest={mine.slice(0, 3)} />}
+  {page.kind === 'blog' && <Blog lang={lang} articles={mine} />}
+  {article && <ArticlePage lang={lang} entry={article} related={mine.filter((a) => a !== article).slice(0, 2)} />}
+</Base>

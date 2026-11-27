@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { SHOTS, type Shot } from '../assets/shots';
+
+interface Props {
+  shot: Shot;
+  alt: string;
+  /** Above the fold: load at once and tell the browser it matters. */
+  eager?: boolean;
+  width?: number;
+  class?: string;
+}
+const { shot, alt, eager = false, width = 320, class: cls } = Astro.props;
+---
+
+<div class:list={['phone', cls]}>
+  <div class="phone-screen">
+    <Image
+      src={SHOTS[shot]}
+      alt={alt}
+      widths={[width, width * 2]}
+      sizes={`(max-width: 640px) 70vw, ${width}px`}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding={eager ? 'sync' : 'async'}
+      format="webp"
+      quality={82}
+    />
+  </div>
+</div>

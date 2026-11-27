@@ -1,0 +1,22 @@
+{
+  "name": "nexelder-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public website of NexElder: what it is, who it is for and articles, in 7 languages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/inter": "5.3.0",
+    "astro": "7.4.13",
+    "sharp": "0.35.5"
+  }
+}

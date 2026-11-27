@@ -1,0 +1,99 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LANGS, LANG_LIST, DEFAULT_LANG, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** This page's path in every language that has it, e.g. { es: '/', en: '/en/' }. */
+  alternates: Partial<Record<Lang, string>>;
+  type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  published?: Date;
+  updated?: Date;
+  jsonld?: object[];
+  noindex?: boolean;
+}
+
+const { lang, title, description, alternates, type = 'website', image = '/og.png', imageAlt, published, updated, jsonld = [], noindex = false } = Astro.props;
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const canonical = abs(alternates[lang] ?? Astro.url.pathname);
+const ui = t(lang);
+const graph = { '@context': 'https://schema.org', '@graph': jsonld };
+---
+
+<!doctype html>
+<html lang={LANGS[lang].hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {
+      !noindex &&
+        LANG_LIST.filter((l) => alternates[l]).map((l) => <link rel="alternate" hreflang={LANGS[l].hreflang} href={abs(alternates[l]!)} />)
+    }
+    {!noindex && alternates[DEFAULT_LANG] && <link rel="alternate" hreflang="x-default" href={abs(alternates[DEFAULT_LANG]!)} />}
+    <link rel="alternate" type="application/rss+xml" title={`NexElder · ${ui.nav.articles}`} href={`${LANGS[lang].prefix ? `/${LANGS[lang].prefix}` : ''}/rss.xml`} />
+
+    <meta name="theme-color" content="#2343D6" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content="NexElder" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content="NexElder" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={LANGS[lang].og} />
+    {LANG_LIST.filter((l) => l !== lang && alternates[l]).map((l) => <meta property="og:locale:alternate" content={LANGS[l].og} />)}
+    <meta property="og:image" content={abs(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt ?? title} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={abs(image)} />
+
+    <script is:inline>
+      // Old home-screen icons of the caregiver panel still open the root: send them to the panel.
+      if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('/cuidador/');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('reveal-on');
+    </script>
+    {jsonld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <Header lang={lang} alternates={alternates} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} alternates={alternates} />
+    <script>
+      // Reveal sections as they scroll in; without JS (or with reduced motion) everything is simply visible.
+      const els = document.querySelectorAll('[data-reveal]');
+      if (document.documentElement.classList.contains('reveal-on')) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+          { rootMargin: '0px 0px -8% 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

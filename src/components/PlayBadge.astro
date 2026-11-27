@@ -1,0 +1,19 @@
+---
+import { t, playUrl, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  large?: boolean;
+}
+const { lang, large = false } = Astro.props;
+const ui = t(lang);
+---
+
+<a class:list={['play-badge', { large }]} href={playUrl(lang)} rel="noopener" aria-label={ui.play.aria}>
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+    <path fill="#00D7FE" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1Z" />
+    <path fill="#FFCE00" d="m16.1 15.6-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1Z" />
+    <path fill="#FF3A44" d="M16.2 15.5 13 12.4l-9.4 9.3c.3.4.9.4 1.6.1l11-6.3" />
+    <path fill="#00F076" d="M16.2 9.3 5.2 3c-.7-.4-1.3-.3-1.6.1L13 12.4l3.2-3.1Z" />
+  </svg>
+  <span><small>{ui.play.small}</small><strong>{ui.play.big}</strong></span>
+</a>

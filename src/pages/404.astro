@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANG_LIST, LANGS, t, homePath, blogPath } from '../i18n';
+const ui = t('es');
+---
+
+<Base lang="es" title={ui.notFound.title} description={ui.notFound.text} alternates={{}} noindex>
+  <section class="page-hero not-found">
+    <div class="wrap narrow center">
+      <p class="kicker">404</p>
+      <h1 class="display sm">{ui.notFound.h1}</h1>
+      <p class="lead">{ui.notFound.text}</p>
+      <p class="hero-ctas center">
+        <a class="btn btn-primary" href="/">{ui.notFound.home}</a>
+        <a class="btn btn-ghost" href={blogPath('es')}>{ui.blog.h1}</a>
+      </p>
+      <ul class="lang-row">
+        {LANG_LIST.filter((l) => l !== 'es').map((l) => <li><a href={homePath(l)} hreflang={LANGS[l].hreflang}>{t(l).notFound.home} · {LANGS[l].name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

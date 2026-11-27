@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { SHOTS } from '../assets/shots';
+import { t, formatDate, type Lang } from '../i18n';
+import { urlOf, readingMinutes, type Article } from '../lib/articles';
+
+interface Props {
+  lang: Lang;
+  entry: Article;
+}
+const { lang, entry } = Astro.props;
+const ui = t(lang);
+---
+
+<article class="article-card" data-reveal>
+  <a href={urlOf(entry)} class="article-card-link">
+    <div class="article-card-art" aria-hidden="true">
+      <Image src={SHOTS[entry.data.shot]} alt="" width={240} format="webp" quality={70} loading="lazy" />
+    </div>
+    <div class="article-card-body">
+      <p class="meta">
+        <time datetime={entry.data.date.toISOString()}>{formatDate(lang, entry.data.date)}</time> · {readingMinutes(entry)} {ui.blog.minutes}
+      </p>
+      <h3>{entry.data.title}</h3>
+      <p>{entry.data.description}</p>
+      <span class="link">{ui.blog.read}<Icon name="chevron" size={16} /></span>
+    </div>
+  </a>
+</article>

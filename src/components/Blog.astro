@@ -1,0 +1,26 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { t, homePath, blogPath, type Lang } from '../i18n';
+import type { Article } from '../lib/articles';
+
+interface Props {
+  lang: Lang;
+  articles: Article[];
+}
+const { lang, articles } = Astro.props;
+const ui = t(lang);
+---
+
+<section class="page-hero">
+  <div class="wrap narrow">
+    <Breadcrumbs items={[{ name: ui.blog.home, href: homePath(lang) }, { name: ui.blog.h1, href: blogPath(lang) }]} />
+    <h1 class="display sm">{ui.blog.h1}</h1>
+    <p class="lead">{ui.blog.lead}</p>
+  </div>
+</section>
+<section class="section top-0">
+  <div class="wrap grid-3">
+    {articles.map((a) => <ArticleCard lang={lang} entry={a} />)}
+  </div>
+</section>

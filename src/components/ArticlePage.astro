@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ArticleCard from './ArticleCard.astro';
+import Phone from './Phone.astro';
+import PlayBadge from './PlayBadge.astro';
+import { t, homePath, blogPath, formatDate, type Lang } from '../i18n';
+import { urlOf, readingMinutes, type Article } from '../lib/articles';
+
+interface Props {
+  lang: Lang;
+  entry: Article;
+  related: Article[];
+}
+const { lang, entry, related } = Astro.props;
+const ui = t(lang);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const updated = entry.data.updated;
+---
+
+<article class="post">
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <Breadcrumbs
+        items={[
+          { name: ui.blog.home, href: homePath(lang) },
+          { name: ui.blog.h1, href: blogPath(lang) },
+          { name: entry.data.title, href: urlOf(entry) },
+        ]}
+      />
+      <h1 class="display sm">{entry.data.title}</h1>
+      <p class="lead">{entry.data.description}</p>
+      <p class="meta">
+        {ui.blog.published} <time datetime={entry.data.date.toISOString()}>{formatDate(lang, entry.data.date)}</time>
+        {updated && <> · {ui.blog.updated} <time datetime={updated.toISOString()}>{formatDate(lang, updated)}</time></>}
+        {' · '}{readingMinutes(entry)} {ui.blog.minutes}
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap post-grid">
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="post-aside">
+      {
+        toc.length > 1 && (
+          <nav class="toc" aria-label={ui.blog.toc}>
+            <p>{ui.blog.toc}</p>
+            <ol>
+              {toc.map((h) => (
+                <li><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <div class="aside-cta">
+        <Phone shot={entry.data.shot} alt="" width={200} />
+        <p><strong>NexElder</strong> · {ui.footer.tagline}</p>
+        <PlayBadge lang={lang} />
+      </div>
+    </aside>
+  </div>
+</article>
+
+{
+  related.length > 0 && (
+    <section class="section tint">
+      <div class="wrap">
+        <div class="section-head row-head">
+          <h2 class="h2">{ui.blog.related}</h2>
+          <a class="link" href={blogPath(lang)}>{ui.blog.back}</a>
+        </div>
+        <div class="grid-3">
+          {related.map((a) => (
+            <ArticleCard lang={lang} entry={a} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

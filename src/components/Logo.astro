@@ -1,0 +1,15 @@
+---
+// The NexElder app icon, inlined so it costs no extra request.
+import logo from '../assets/logo.svg?raw';
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+const svg = logo
+  .replace(/<\?xml[^>]*>/, '')
+  .replace(/width="\d+"/, `width="${size}"`)
+  .replace(/height="\d+"/, `height="${size}"`)
+  .replace('<svg ', '<svg aria-hidden="true" focusable="false" class="logo" ');
+---
+
+<Fragment set:html={svg} />
