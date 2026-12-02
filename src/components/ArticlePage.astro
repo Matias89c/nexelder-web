@@ -67,13 +67,13 @@ const updated = entry.data.updated;
 
 {
   related.length > 0 && (
-    <section class="section tint">
+    <section class="section alt">
       <div class="wrap">
-        <div class="section-head row-head">
+        <div class="row-head">
           <h2 class="h2">{ui.blog.related}</h2>
-          <a class="link" href={blogPath(lang)}>{ui.blog.back}</a>
+          <a class="btn btn-outline" href={blogPath(lang)}>{ui.blog.back}</a>
         </div>
-        <div class="grid-3">
+        <div class="article-grid">
           {related.map((a) => (
             <ArticleCard lang={lang} entry={a} />
           ))}

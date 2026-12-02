@@ -4,6 +4,7 @@ title: "Android-Handy für Senioren einrichten: Schritt für Schritt"
 description: "So bereiten Sie das Android von Mutter, Vater oder Großeltern vor: große Schrift, Kontakte griffbereit, SOS und Einstellungen sicher vor Versehen."
 date: 2026-11-20
 tags: [Seniorenhandy, Android, Barrierefreiheit, Einrichtung]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ Der Android-Startbildschirm ist für Menschen gedacht, die viele Apps installier
 Es gibt zwei Wege:
 
 1. **Den Startbildschirm von Hand aufräumen**: Widgets entfernen, 6 bis 8 Symbole behalten und vergrößern. Das klappt, aber jedes lange Drücken kann sie verschieben oder löschen.
-2. **Einen Launcher für Senioren installieren**, eine App, die den Startbildschirm durch einen klareren ersetzt. [NexElder](/de/) ist so eine App: Sie zeigt die Familie mit Foto, eine feste SOS-Taste und nur die Apps, die der Betreuer auswählt, geschützt durch ein Passwort.
+2. **Einen Launcher für Senioren installieren[**, eine App, die den Startbildschirm durch einen klareren ersetzt. [NexElder](/de/) ist so eine App: Sie zeigt die Familie mit Foto, eine feste SOS-Taste und nur die Apps, die der Betreuer auswählt, geschützt durch ein Passwort.
 
 ## 4. Die Familie mit einem Tipp
 
-Legen Sie die wichtigen Kontakte mit **Foto** und einem klaren Namen an („Tochter Elena“ statt „Elena M.“). Fotos werden viel schneller erkannt als Namen.
+Legen Sie die wichtigen Kontakte mit **](key:sos)Foto** und einem klaren Namen an („Tochter Elena“ statt „Elena M.“). Fotos werden viel schneller erkannt als Namen.
 
 Mit NexElder erscheint jedes Familienmitglied auf einer großen Karte, und Sie wählen, ob seine Taste einen normalen Anruf, einen WhatsApp-Anruf oder einen Videoanruf startet.
 

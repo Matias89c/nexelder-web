@@ -4,6 +4,7 @@ title: "Come configurare un telefono Android per un anziano"
 description: "Guida passo passo per preparare l’Android di tua madre, tuo padre o tuo nonno: caratteri grandi, contatti a portata, SOS e impostazioni al riparo dagli errori."
 date: 2026-11-20
 tags: [telefono per anziani, Android, accessibilità, configurazione]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ La schermata iniziale di Android è pensata per chi installa molte app. Per un a
 Hai due strade:
 
 1. **Riordinare la schermata a mano**: togliere i widget, lasciare 6 o 8 icone e ingrandirle. Funziona, ma qualsiasi pressione prolungata può spostarle o eliminarle.
-2. **Installare un launcher per anziani**, un’app che sostituisce la schermata iniziale con una più chiara. [NexElder](/it/) è una di queste: mostra la famiglia con la foto, un pulsante SOS fisso e solo le app scelte da chi assiste, protette da password.
+2. **Installare un launcher per anziani[**, un’app che sostituisce la schermata iniziale con una più chiara. [NexElder](/it/) è una di queste: mostra la famiglia con la foto, un pulsante SOS fisso e solo le app scelte da chi assiste, protette da password.
 
 ## 4. La famiglia a un tocco
 
-Aggiungi i contatti importanti con **foto** e un nome chiaro («Figlia Elena» meglio di «Elena M.»). Le foto si riconoscono molto più in fretta dei nomi.
+Aggiungi i contatti importanti con **](key:sos)foto** e un nome chiaro («Figlia Elena» meglio di «Elena M.»). Le foto si riconoscono molto più in fretta dei nomi.
 
 Con NexElder, ogni familiare compare in una scheda grande e puoi scegliere se il suo pulsante fa una chiamata normale, una chiamata WhatsApp o una videochiamata.
 

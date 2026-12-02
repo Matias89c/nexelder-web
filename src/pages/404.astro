@@ -6,13 +6,12 @@ const ui = t('es');
 
 <Base lang="es" title={ui.notFound.title} description={ui.notFound.text} alternates={{}} noindex>
   <section class="page-hero not-found">
-    <div class="wrap narrow center">
-      <p class="kicker">404</p>
+    <div class="wrap narrow">
       <h1 class="display sm">{ui.notFound.h1}</h1>
       <p class="lead">{ui.notFound.text}</p>
-      <p class="hero-ctas center">
+      <p class="actions">
         <a class="btn btn-primary" href="/">{ui.notFound.home}</a>
-        <a class="btn btn-ghost" href={blogPath('es')}>{ui.blog.h1}</a>
+        <a class="btn btn-outline" href={blogPath('es')}>{ui.blog.h1}</a>
       </p>
       <ul class="lang-row">
         {LANG_LIST.filter((l) => l !== 'es').map((l) => <li><a href={homePath(l)} hreflang={LANGS[l].hreflang}>{t(l).notFound.home} · {LANGS[l].name}</a></li>)}

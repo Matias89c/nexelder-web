@@ -4,6 +4,7 @@ title: "How to set up an Android phone for an older person"
 description: "A step-by-step guide to preparing your mother’s, father’s or grandparent’s Android: large text, contacts at hand, SOS and settings safe from mistakes."
 date: 2026-11-20
 tags: [senior phone, Android, accessibility, setup]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ Android’s home screen is designed for people who install lots of apps. An olde
 You have two options:
 
 1. **Tidy the home screen by hand**: remove widgets, keep 6 to 8 icons and make them bigger. It works, but any long press can move or delete them.
-2. **Install a launcher for seniors**, an app that replaces the home screen with a clearer one. [NexElder](/en/) is one of them: it shows the family with their photos, a fixed SOS button and only the apps the caregiver chooses, protected by a password.
+2. **Install a launcher for seniors[**, an app that replaces the home screen with a clearer one. [NexElder](/en/) is one of them: it shows the family with their photos, a fixed SOS button and only the apps the caregiver chooses, protected by a password.
 
 ## 4. Family one tap away
 
-Add the important contacts with a **photo** and a clear name (“Daughter Elena” rather than “Elena M.”). Photos are recognised much faster than names.
+Add the important contacts with a **](key:sos)photo** and a clear name (“Daughter Elena” rather than “Elena M.”). Photos are recognised much faster than names.
 
 With NexElder, each family member appears on a large card, and you can choose whether their button makes a normal call, a WhatsApp call or a video call.
 

@@ -4,6 +4,7 @@ title: "Caring from afar for an older relative who lives alone"
 description: "Practical ideas to feel at ease when your father, mother or grandmother lives alone and far away: routines, useful technology and respect for their independence."
 date: 2026-11-27
 tags: [remote caregiving, older people, loneliness, family]
+category: care
 shot: calendario
 ---
 

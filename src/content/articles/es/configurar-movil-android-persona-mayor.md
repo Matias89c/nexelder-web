@@ -4,6 +4,7 @@ title: "Cómo configurar un móvil Android para una persona mayor"
 description: "Guía paso a paso para preparar el Android de tu madre, padre o abuelo: letra grande, contactos a mano, SOS y ajustes a salvo de cambios por error."
 date: 2026-11-20
 tags: [móvil para mayores, Android, accesibilidad, configuración]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ La pantalla de inicio de Android está pensada para quien instala muchas aplicac
 Tienes dos caminos:
 
 1. **Ordenar el inicio a mano**: quitar widgets, dejar 6 u 8 iconos y agrandarlos. Funciona, pero cualquier toque largo puede moverlos o borrarlos.
-2. **Instalar un launcher para mayores**, una app que sustituye la pantalla de inicio por otra más clara. [NexElder](/) es una de ellas: muestra la familia con su foto, un botón SOS fijo y solo las aplicaciones que elige el cuidador, protegidas con contraseña.
+2. **Instalar un launcher para mayores[**, una app que sustituye la pantalla de inicio por otra más clara. [NexElder](/) es una de ellas: muestra la familia con su foto, un botón SOS fijo y solo las aplicaciones que elige el cuidador, protegidas con contraseña.
 
 ## 4. La familia, a un toque
 
-Añade los contactos importantes con **foto** y un nombre claro («Hija Elena» mejor que «Elena M.»). Las fotos se reconocen mucho más rápido que los nombres.
+Añade los contactos importantes con **](key:sos)foto** y un nombre claro («Hija Elena» mejor que «Elena M.»). Las fotos se reconocen mucho más rápido que los nombres.
 
 Si usas NexElder, cada persona de la familia aparece en una tarjeta grande y puedes elegir si su botón hace una llamada normal, una llamada de WhatsApp o una videollamada.
 

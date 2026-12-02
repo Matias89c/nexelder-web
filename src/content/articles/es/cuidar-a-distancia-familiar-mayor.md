@@ -4,6 +4,7 @@ title: "Cuidar a distancia a un familiar mayor que vive solo"
 description: "Ideas prácticas para estar tranquilo cuando tu padre, madre o abuela vive solo y lejos: rutinas, tecnología útil y cómo respetar su autonomía."
 date: 2026-11-27
 tags: [cuidar a distancia, personas mayores, soledad, familia]
+category: care
 shot: calendario
 ---
 

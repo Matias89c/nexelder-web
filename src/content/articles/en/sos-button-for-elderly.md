@@ -4,6 +4,7 @@ title: "SOS button on the phone for older people"
 description: "What an SOS button is, how it works on Android, what it needs to be truly useful and how to test it with your relative without a scare."
 date: 2026-11-24
 tags: [SOS button, safety, personal alarm, older people]
+category: safety
 shot: inicio
 ---
 

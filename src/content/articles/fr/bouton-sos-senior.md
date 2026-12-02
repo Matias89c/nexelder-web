@@ -4,6 +4,7 @@ title: "Bouton SOS sur le téléphone pour les seniors"
 description: "Ce qu’est un bouton SOS, comment il fonctionne sur Android, ce qu’il doit offrir pour être vraiment utile et comment le tester avec votre proche sans frayeur."
 date: 2026-11-24
 tags: [bouton SOS, sécurité, téléassistance, seniors]
+category: safety
 shot: inicio
 ---
 

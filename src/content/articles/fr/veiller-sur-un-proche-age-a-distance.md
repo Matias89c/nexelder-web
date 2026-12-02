@@ -4,6 +4,7 @@ title: "Veiller à distance sur un proche âgé qui vit seul"
 description: "Des idées pratiques pour être serein quand votre père, votre mère ou votre grand-mère vit seul et loin : routines, technologie utile et respect de son autonomie."
 date: 2026-11-27
 tags: [aidant à distance, seniors, solitude, famille]
+category: care
 shot: calendario
 ---
 

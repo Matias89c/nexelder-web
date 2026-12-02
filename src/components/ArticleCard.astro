@@ -1,30 +1,24 @@
 ---
-import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
-import { SHOTS } from '../assets/shots';
 import { t, formatDate, type Lang } from '../i18n';
 import { urlOf, readingMinutes, type Article } from '../lib/articles';
 
 interface Props {
   lang: Lang;
   entry: Article;
+  /** Heading level inside the page: h3 under a section h2, h2 on the articles list. */
+  level?: 2 | 3;
 }
-const { lang, entry } = Astro.props;
+const { lang, entry, level = 3 } = Astro.props;
 const ui = t(lang);
+const H = `h${level}`;
+const d = entry.data;
 ---
 
-<article class="article-card" data-reveal>
-  <a href={urlOf(entry)} class="article-card-link">
-    <div class="article-card-art" aria-hidden="true">
-      <Image src={SHOTS[entry.data.shot]} alt="" width={240} format="webp" quality={70} loading="lazy" />
-    </div>
-    <div class="article-card-body">
-      <p class="meta">
-        <time datetime={entry.data.date.toISOString()}>{formatDate(lang, entry.data.date)}</time> · {readingMinutes(entry)} {ui.blog.minutes}
-      </p>
-      <h3>{entry.data.title}</h3>
-      <p>{entry.data.description}</p>
-      <span class="link">{ui.blog.read}<Icon name="chevron" size={16} /></span>
-    </div>
-  </a>
+<article class="article-card" data-cat={d.category} data-text={`${d.title} ${d.description} ${d.tags.join(' ')}`.toLowerCase()}>
+  <p class="article-cat">{ui.cats[d.category]}</p>
+  <H class="article-title"><a href={urlOf(entry)}>{d.title}</a></H>
+  <p class="article-desc">{d.description}</p>
+  <p class="meta">
+    <time datetime={d.date.toISOString()}>{formatDate(lang, d.date)}</time> · {readingMinutes(entry)} {ui.blog.minutes}
+  </p>
 </article>

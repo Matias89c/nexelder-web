@@ -4,6 +4,7 @@ title: "Assistere a distanza un familiare anziano che vive da solo"
 description: "Idee pratiche per stare tranquilli quando tuo padre, tua madre o tua nonna vive da solo e lontano: abitudini, tecnologia utile e rispetto della sua autonomia."
 date: 2026-11-27
 tags: [assistenza a distanza, anziani, solitudine, famiglia]
+category: care
 shot: calendario
 ---
 

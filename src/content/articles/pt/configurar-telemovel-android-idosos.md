@@ -4,6 +4,7 @@ title: "Como configurar um telemóvel Android para uma pessoa idosa"
 description: "Guia passo a passo para preparar o Android da sua mãe, pai ou avô: letra grande, contactos à mão, SOS e definições protegidas de alterações por engano."
 date: 2026-11-20
 tags: [telemóvel para idosos, Android, acessibilidade, configuração]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ O ecrã inicial do Android foi pensado para quem instala muitas aplicações. Um
 Tem dois caminhos:
 
 1. **Arrumar o ecrã à mão**: tirar widgets, deixar 6 a 8 ícones e aumentá-los. Funciona, mas qualquer toque longo pode movê-los ou apagá-los.
-2. **Instalar um launcher para idosos**, uma app que substitui o ecrã inicial por outro mais claro. O [NexElder](/pt/) é um deles: mostra a família com a fotografia, um botão SOS fixo e só as aplicações escolhidas pelo cuidador, protegidas com palavra-passe.
+2. **Instalar um launcher para idosos[**, uma app que substitui o ecrã inicial por outro mais claro. O [NexElder](/pt/) é um deles: mostra a família com a fotografia, um botão SOS fixo e só as aplicações escolhidas pelo cuidador, protegidas com palavra-passe.
 
 ## 4. A família à distância de um toque
 
-Adicione os contactos importantes com **fotografia** e um nome claro («Filha Elena» em vez de «Elena M.»). As fotografias reconhecem-se muito mais depressa do que os nomes.
+Adicione os contactos importantes com **](key:sos)fotografia** e um nome claro («Filha Elena» em vez de «Elena M.»). As fotografias reconhecem-se muito mais depressa do que os nomes.
 
 Com o NexElder, cada pessoa da família aparece num cartão grande e pode escolher se o botão faz uma chamada normal, uma chamada de WhatsApp ou uma videochamada.
 

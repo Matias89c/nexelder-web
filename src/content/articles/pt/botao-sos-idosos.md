@@ -4,6 +4,7 @@ title: "Botão SOS no telemóvel para pessoas idosas"
 description: "O que é um botão SOS, como funciona num Android, o que deve ter para ser mesmo útil e como testá-lo com o seu familiar sem sustos."
 date: 2026-11-24
 tags: [botão SOS, segurança, teleassistência, idosos]
+category: safety
 shot: inicio
 ---
 

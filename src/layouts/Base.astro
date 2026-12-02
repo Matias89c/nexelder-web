@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/atkinson-hyperlegible-next';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -73,7 +73,8 @@ const graph = { '@context': 'https://schema.org', '@graph': jsonld };
     <script is:inline>
       // Old home-screen icons of the caregiver panel still open the root: send them to the panel.
       if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('/cuidador/');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('reveal-on');
+      // Text size chosen with the header control; storage can be blocked, the default size still works.
+      try { const s = localStorage.getItem('nx-text'); if (s === '1' || s === '2') document.documentElement.dataset.text = s; } catch {}
     </script>
     {jsonld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
   </head>
@@ -84,16 +85,5 @@ const graph = { '@context': 'https://schema.org', '@graph': jsonld };
       <slot />
     </main>
     <Footer lang={lang} alternates={alternates} />
-    <script>
-      // Reveal sections as they scroll in; without JS (or with reduced motion) everything is simply visible.
-      const els = document.querySelectorAll('[data-reveal]');
-      if (document.documentElement.classList.contains('reveal-on')) {
-        const io = new IntersectionObserver(
-          (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
-          { rootMargin: '0px 0px -8% 0px' }
-        );
-        els.forEach((el) => io.observe(el));
-      }
-    </script>
   </body>
 </html>

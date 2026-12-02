@@ -4,6 +4,7 @@ title: "Comment configurer un téléphone Android pour un senior"
 description: "Guide pas à pas pour préparer l’Android de votre mère, père ou grand-parent : grands caractères, contacts à portée, SOS et réglages protégés des erreurs."
 date: 2026-11-20
 tags: [téléphone senior, Android, accessibilité, configuration]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ L’écran d’accueil d’Android est conçu pour ceux qui installent beaucoup 
 Deux possibilités :
 
 1. **Ranger l’accueil à la main** : retirer les widgets, garder 6 à 8 icônes et les agrandir. Cela marche, mais un appui long peut les déplacer ou les supprimer.
-2. **Installer un launcher pour seniors**, une application qui remplace l’écran d’accueil par un autre plus clair. [NexElder](/fr/) en fait partie : il affiche la famille avec sa photo, un bouton SOS fixe et seulement les applications choisies par l’aidant, protégées par un mot de passe.
+2. **Installer un launcher pour seniors[**, une application qui remplace l’écran d’accueil par un autre plus clair. [NexElder](/fr/) en fait partie : il affiche la famille avec sa photo, un bouton SOS fixe et seulement les applications choisies par l’aidant, protégées par un mot de passe.
 
 ## 4. La famille en un geste
 
-Ajoutez les contacts importants avec une **photo** et un nom clair (« Ma fille Elena » plutôt que « Elena M. »). Les photos se reconnaissent bien plus vite que les noms.
+Ajoutez les contacts importants avec une **](key:sos)photo** et un nom clair (« Ma fille Elena » plutôt que « Elena M. »). Les photos se reconnaissent bien plus vite que les noms.
 
 Avec NexElder, chaque membre de la famille apparaît sur une grande carte et vous choisissez si son bouton lance un appel normal, un appel WhatsApp ou un appel vidéo.
 

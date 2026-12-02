@@ -4,6 +4,7 @@ title: "Pulsante SOS sul telefono per anziani"
 description: "Cos’è un pulsante SOS, come funziona su Android, cosa deve avere per essere davvero utile e come provarlo con il tuo familiare senza spaventarlo."
 date: 2026-11-24
 tags: [pulsante SOS, sicurezza, telesoccorso, anziani]
+category: safety
 shot: inicio
 ---
 

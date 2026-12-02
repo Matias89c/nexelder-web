@@ -4,6 +4,7 @@ title: "SOS-Taste auf dem Handy für Senioren"
 description: "Was eine SOS-Taste ist, wie sie auf Android funktioniert, was sie können muss, um wirklich zu helfen, und wie Sie sie ohne Schreck mit Angehörigen testen."
 date: 2026-11-24
 tags: [SOS-Taste, Sicherheit, Hausnotruf, Senioren]
+category: safety
 shot: inicio
 ---
 

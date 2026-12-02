@@ -4,6 +4,7 @@ title: "Com configurar un mòbil Android per a una persona gran"
 description: "Guia pas a pas per preparar l’Android de la teva mare, pare o avi: lletra gran, contactes a mà, SOS i ajustos protegits de canvis per error."
 date: 2026-11-20
 tags: [mòbil per a gent gran, Android, accessibilitat, configuració]
+category: phone
 shot: apps
 ---
 
@@ -30,11 +31,11 @@ La pantalla d’inici d’Android està pensada per a qui instal·la moltes apli
 Tens dos camins:
 
 1. **Ordenar l’inici a mà**: treure widgets, deixar 6 o 8 icones i fer-les més grans. Funciona, però qualsevol toc llarg les pot moure o esborrar.
-2. **Instal·lar un launcher per a gent gran**, una app que substitueix la pantalla d’inici per una altra de més clara. [NexElder](/ca/) n’és una: mostra la família amb la seva foto, un botó SOS fix i només les aplicacions que tria el cuidador, protegides amb contrasenya.
+2. **Instal·lar un launcher per a gent gran[**, una app que substitueix la pantalla d’inici per una altra de més clara. [NexElder](/ca/) n’és una: mostra la família amb la seva foto, un botó SOS fix i només les aplicacions que tria el cuidador, protegides amb contrasenya.
 
 ## 4. La família, a un toc
 
-Afegeix els contactes importants amb **foto** i un nom clar («Filla Elena» millor que «Elena M.»). Les fotos es reconeixen molt més de pressa que els noms.
+Afegeix els contactes importants amb **](key:sos)foto** i un nom clar («Filla Elena» millor que «Elena M.»). Les fotos es reconeixen molt més de pressa que els noms.
 
 Amb NexElder, cada persona de la família apareix en una targeta gran i pots triar si el seu botó fa una trucada normal, una trucada de WhatsApp o una videotrucada.
 

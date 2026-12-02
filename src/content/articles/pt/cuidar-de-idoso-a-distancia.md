@@ -4,6 +4,7 @@ title: "Cuidar à distância de um familiar idoso que vive sozinho"
 description: "Ideias práticas para ficar tranquilo quando o seu pai, mãe ou avó vive sozinho e longe: rotinas, tecnologia útil e respeito pela sua autonomia."
 date: 2026-11-27
 tags: [cuidar à distância, idosos, solidão, família]
+category: care
 shot: calendario
 ---
 

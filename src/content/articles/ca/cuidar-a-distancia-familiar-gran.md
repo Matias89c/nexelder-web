@@ -4,6 +4,7 @@ title: "Cuidar a distància un familiar gran que viu sol"
 description: "Idees pràctiques per estar tranquil quan el teu pare, mare o àvia viu sol i lluny: rutines, tecnologia útil i com respectar la seva autonomia."
 date: 2026-11-27
 tags: [cuidar a distància, gent gran, soledat, família]
+category: care
 shot: calendario
 ---
 

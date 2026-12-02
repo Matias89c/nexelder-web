@@ -4,6 +4,7 @@ title: "Ältere Angehörige aus der Ferne betreuen, die allein leben"
 description: "Praktische Ideen für mehr Ruhe, wenn Vater, Mutter oder Oma allein und weit weg wohnen: Routinen, hilfreiche Technik und Respekt vor ihrer Selbstständigkeit."
 date: 2026-11-27
 tags: [Betreuung aus der Ferne, Senioren, Einsamkeit, Familie]
+category: care
 shot: calendario
 ---
 

@@ -4,6 +4,7 @@ title: "Botó SOS per a gent gran al mòbil"
 description: "Què és un botó SOS, com funciona en un Android, què ha d’incloure per ser útil de veritat i com provar-lo amb el teu familiar sense ensurts."
 date: 2026-11-24
 tags: [botó SOS, seguretat, teleassistència, gent gran]
+category: safety
 shot: inicio
 ---
 

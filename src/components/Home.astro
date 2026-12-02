@@ -1,318 +1,342 @@
 ---
-import Icon, { type IconName } from './Icon.astro';
+import Icon from './Icon.astro';
 import Phone from './Phone.astro';
 import PlayBadge from './PlayBadge.astro';
 import ArticleCard from './ArticleCard.astro';
-import { t, blogPath, PANEL_URL, PRIVACY_URL, type Lang } from '../i18n';
+import { t, homePath, blogPath, playUrl, PANEL_URL, PRIVACY_URL, type Lang } from '../i18n';
+import { urlOf, type Article } from '../lib/articles';
 import type { Shot } from '../assets/shots';
-import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   lang: Lang;
-  latest: CollectionEntry<'articles'>[];
+  articles: Article[]; // every article in this language, newest first
 }
-const { lang, latest } = Astro.props;
+const { lang, articles } = Astro.props;
 const ui = t(lang);
+const home = homePath(lang);
+const site = Astro.site!;
 
-const whatIcons: IconName[] = ['layout', 'shield', 'users'];
-const whoIcons: IconName[] = ['user', 'heart', 'sliders', 'eye'];
-const problemIcons: IconName[] = ['layout', 'phone', 'alert', 'activity', 'pill', 'robot', 'lock', 'volume'];
-const featureIcons: IconName[] = ['phone', 'message', 'camera', 'sun', 'calendar', 'radio', 'game', 'robot', 'pin', 'folder', 'sliders', 'globe'];
-const safetyIcons: IconName[] = ['activity', 'phone', 'volume'];
-const familyIcons: IconName[] = ['pin', 'activity', 'bell', 'phone'];
-const privacyIcons: IconName[] = ['user', 'ban', 'eyeOff', 'key'];
-/** The spoken part of «…»: what it does. */
-const quote = (b: string) => b.split(':')[0].replace(/[«»“”„"]/g, '').trim();
+const byKey = (key: string) => articles.find((a) => a.data.key === key);
+const links = (keys: string[]) =>
+  keys.map(byKey).filter((a): a is Article => !!a).map((a) => ({ title: a.data.title, href: urlOf(a) }));
+
 const shots: Shot[] = ['inicio', 'apps', 'juegos', 'calendario', 'radio'];
+const audienceHrefs = ['#family', '#demo', '#pros'];
+const results = {
+  noAndroid: links(['comprar-movil', 'teclas-o-smartphone']),
+  strong: links(['primeros-pasos', 'modo-cuidador']),
+  some: links(['aviso-inactividad', 'sos']),
+  low: links(['setup', 'contactos-foto']),
+};
+type ResultId = keyof typeof results;
+const resultIds = Object.keys(results) as ResultId[];
+const proGuides = links(['profesionales-recomendar', 'guia-cuidadoras', 'centros-dia']);
+const cats = (Object.entries(ui.cats) as [string, string][])
+  .map(([id, name]) => ({ id, name, n: articles.filter((a) => a.data.category === id).length }))
+  .filter((c) => c.n > 0);
+const homeUrl = new URL(home, site).href;
+const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${ui.pros.shareText} ${homeUrl}`)}`;
 ---
 
-<!-- Hero -->
+<!-- Hero: one headline, one sentence, one action, the real app -->
 <section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">{ui.hero.eyebrow}</p>
-      <h1 class="display">{ui.hero.titleA} <span class="grad">{ui.hero.titleB}</span></h1>
+      <h1 class="display">{ui.hero.titleA} <mark>{ui.hero.titleB}</mark></h1>
       <p class="lead">{ui.hero.lead}</p>
-      <div class="hero-ctas">
+      <div class="actions">
         <PlayBadge lang={lang} large />
-        <a class="btn btn-ghost" href="#what">{ui.hero.more}<Icon name="arrow" size={18} /></a>
+        <a class="btn btn-quiet" href="#demo">{ui.hero.demo}<Icon name="arrow" size={20} /></a>
       </div>
-      <ul class="chips">
-        {ui.hero.chips.map((c) => <li><Icon name="check" size={16} />{c}</li>)}
-      </ul>
+      <p class="hero-note">{ui.hero.note}</p>
     </div>
     <div class="hero-visual">
       <Phone shot="inicio" alt={ui.hero.shotAlt} eager width={340} class="phone-hero" />
-      <div class="float-card card-sos" aria-hidden="true">
-        <span class="fc-icon sos"><Icon name="alert" size={20} /></span>
-        <span><strong>{ui.hero.cardSos}</strong><small>{ui.hero.cardSosSub}</small></span>
-      </div>
-      <div class="float-card card-pill" aria-hidden="true">
-        <span class="fc-icon pill"><Icon name="bell" size={20} /></span>
-        <span><strong>{ui.hero.cardPill}</strong><small>{ui.hero.cardPillSub}</small></span>
-      </div>
     </div>
   </div>
-</section>
 
-<!-- What it is -->
-<section id="what" class="section">
-  <div class="wrap narrow center" data-reveal>
-    <p class="kicker">{ui.what.kicker}</p>
-    <h2 class="h2">{ui.what.title}</h2>
-    <p class="lead">{ui.what.text}</p>
-  </div>
-  <div class="wrap grid-3">
-    {
-      ui.what.points.map((p, i) => (
-        <article class="card glass" data-reveal>
-          <span class="tile"><Icon name={whatIcons[i]} /></span>
-          <h3>{p.t}</h3>
-          <p>{p.d}</p>
-        </article>
-      ))
-    }
-  </div>
-</section>
-
-<!-- Who it is for -->
-<section id="who" class="section tint">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="kicker">{ui.who.kicker}</p>
-      <h2 class="h2">{ui.who.title}</h2>
-    </div>
-    <div class="grid-4">
+  <nav class="wrap audience" aria-labelledby="audience-title">
+    <h2 id="audience-title">{ui.audience.title}</h2>
+    <ul>
       {
-        ui.who.items.map((w, i) => (
-          <article class="card" data-reveal>
-            <span class="tile soft"><Icon name={whoIcons[i]} /></span>
-            <h3>{w.t}</h3>
-            <p>{w.d}</p>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Problems and solutions -->
-<section id="solutions" class="section">
-  <div class="wrap">
-    <div class="section-head center" data-reveal>
-      <p class="kicker">{ui.problems.kicker}</p>
-      <h2 class="h2">{ui.problems.title}</h2>
-      <p class="lead">{ui.problems.lead}</p>
-    </div>
-    <ul class="ps-list">
-      {
-        ui.problems.items.map((x, i) => (
-          <li class="ps" data-reveal>
-            <span class="tile"><Icon name={problemIcons[i]} /></span>
-            <div class="ps-body">
-              <p class="ps-problem"><span class="tag">{ui.problems.problem}</span>{x.p}</p>
-              <h3><span class="tag ok">{ui.problems.solution}</span>{x.s}</h3>
-              <p>{x.d}</p>
-            </div>
+        ui.audience.items.map((it, i) => (
+          <li>
+            <a href={audienceHrefs[i]}>
+              <strong>{it.t}</strong>
+              <span>{it.d}</span>
+              <Icon name="arrow" size={22} />
+            </a>
           </li>
         ))
       }
     </ul>
-  </div>
+  </nav>
 </section>
 
-<!-- Features -->
-<section id="features" class="section dark">
-  <div class="wrap">
-    <div class="section-head center" data-reveal>
-      <p class="kicker">{ui.features.kicker}</p>
-      <h2 class="h2">{ui.features.title}</h2>
-    </div>
-    <div class="grid-features">
-      {
-        ui.features.items.map((f, i) => (
-          <article class="feature" data-reveal>
-            <span class="tile glow"><Icon name={featureIcons[i]} /></span>
-            <h3>{f.t}</h3>
-            <p>{f.d}</p>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Gallery -->
-<section id="gallery" class="section">
-  <div class="wrap">
-    <div class="section-head center" data-reveal>
-      <p class="kicker">{ui.gallery.kicker}</p>
-      <h2 class="h2">{ui.gallery.title}</h2>
-      <p class="lead">{ui.gallery.lead}</p>
-    </div>
-  </div>
-  <ul class="gallery" tabindex="0" aria-label={ui.gallery.title}>
-    {
-      ui.gallery.shots.map((s, i) => (
-        <li>
-          <figure>
-            <Phone shot={shots[i]} alt={s.alt} width={260} />
-            <figcaption>{s.cap}</figcaption>
-          </figure>
-        </li>
-      ))
-    }
-  </ul>
-</section>
-
-<!-- Safety -->
-<section id="safety" class="section tint">
+<!-- What it is, told as before / after -->
+<section id="how" class="section">
   <div class="wrap split">
-    <div data-reveal>
-      <p class="kicker">{ui.safety.kicker}</p>
-      <h2 class="h2">{ui.safety.title}</h2>
-      <p class="lead">{ui.safety.lead}</p>
-      <ol class="steps">
+    <div class="split-head">
+      <h2 class="h2">{ui.what.title}</h2>
+      <p class="lead">{ui.what.text}</p>
+    </div>
+    <div>
+      <h3 class="h3">{ui.problems.title}</h3>
+      <ol class="changes">
         {
-          ui.safety.steps.map((s, i) => (
+          ui.problems.items.map((it) => (
             <li>
-              <span class="step-n">{i + 1}</span>
-              <div>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </div>
+              <p class="before"><span class="tag">{ui.problems.problem}</span>{it.p}</p>
+              <p class="after"><span class="tag">{ui.problems.solution}</span><strong>{it.s}.</strong> {it.d}</p>
             </li>
           ))
         }
       </ol>
     </div>
-    <div class="stack" data-reveal>
-      <div class="sos-visual" aria-hidden="true">
-        <span class="sos-ring"></span><span class="sos-ring r2"></span>
-        <span class="sos-btn">SOS</span>
+  </div>
+</section>
+
+<!-- Real screens, one at a time -->
+<section id="demo" class="section alt">
+  <div class="wrap">
+    <h2 class="h2">{ui.demo.title}</h2>
+    <p class="lead measure">{ui.demo.lead}</p>
+    <div class="demo" data-tabs>
+      <div class="demo-tabs" role="tablist" aria-label={ui.demo.title}>
+        {
+          ui.demo.tabs.map((tab, i) => (
+            <button type="button" role="tab" id={`tab-${shots[i]}`} aria-controls={`panel-${shots[i]}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <strong>{tab.cap}</strong>
+              <span>{tab.d}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="demo-stage">
+        {
+          ui.demo.tabs.map((tab, i) => (
+            <div role="tabpanel" id={`panel-${shots[i]}`} aria-labelledby={`tab-${shots[i]}`} hidden={i !== 0}>
+              <Phone shot={shots[i]} alt={tab.alt} width={300} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Safety, with a harmless SOS simulator -->
+<section id="safety" class="section dark">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">{ui.safety.title}</h2>
+      <p class="lead">{ui.safety.lead}</p>
+      <ol class="steps">
+        {ui.safety.steps.map((s) => <li><strong>{s.t}.</strong> {s.d}</li>)}
+      </ol>
+      <ul class="plain-list">
+        {ui.safety.extra.map((s) => <li><strong>{s.t}.</strong> {s.d}</li>)}
+      </ul>
+      <p class="fine">{ui.safety.note}</p>
+    </div>
+
+    <div class="sos-sim" data-sos data-left={ui.sos.left} data-counting={ui.sos.counting}>
+      <p class="sim-badge">{ui.sos.sim}</p>
+      <h3 class="h3">{ui.sos.title}</h3>
+      <p>{ui.sos.lead}</p>
+      <div class="sos-device" aria-live="polite">
+        <div class="sos-state" data-state="idle">
+          <button type="button" class="sos-button" data-press>{ui.sos.button}</button>
+          <div class="presses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p data-msg>{ui.sos.left.replace('{n}', '5')}</p>
+        </div>
+        <div class="sos-state" data-state="count" hidden>
+          <p class="countdown" data-count>5</p>
+          <p data-count-msg></p>
+          <button type="button" class="btn btn-light" data-cancel>{ui.sos.cancel}</button>
+        </div>
+        <div class="sos-state" data-state="sent" hidden>
+          <p class="sent-title"><Icon name="check" size={28} />{ui.sos.sentT}</p>
+          <p>{ui.sos.sentD}</p>
+          <button type="button" class="btn btn-light" data-again>{ui.sos.again}</button>
+        </div>
+        <div class="sos-state" data-state="cancelled" hidden>
+          <p>{ui.sos.cancelled}</p>
+          <button type="button" class="btn btn-light" data-again>{ui.sos.again}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guided check -->
+<section id="test" class="section">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">{ui.quiz.title}</h2>
+      <p class="lead">{ui.quiz.lead}</p>
+    </div>
+    <div class="quiz" data-quiz data-step={ui.quiz.step}>
+      <div data-questions hidden>
+        <p class="quiz-step" data-step-label></p>
+        {
+          ui.quiz.questions.map((q, i) => (
+            <fieldset class="quiz-q" data-q={i} hidden={i !== 0}>
+              <legend>{q}</legend>
+              <div class="quiz-answers">
+                <button type="button" class="btn btn-primary" data-answer="yes">{ui.quiz.yes}</button>
+                <button type="button" class="btn btn-outline" data-answer="no">{ui.quiz.no}</button>
+              </div>
+            </fieldset>
+          ))
+        }
+        <button type="button" class="link-button" data-back hidden>{ui.quiz.back}</button>
       </div>
       {
-        ui.safety.extra.map((x, i) => (
-          <div class="card row">
-            <span class="tile soft"><Icon name={safetyIcons[i]} /></span>
-            <div>
-              <h3>{x.t}</h3>
-              <p>{x.d}</p>
+        resultIds.map((r) => (
+          <div class="quiz-result" data-result={r} hidden>
+            <h3 class="h3" tabindex="-1">{ui.quiz.results[r].t}</h3>
+            <p>{ui.quiz.results[r].d}</p>
+            {results[r].length > 0 && (
+              <>
+                <p class="label">{ui.quiz.read}</p>
+                <ul class="arrow-list">
+                  {results[r].map((l) => <li><a href={l.href}>{l.title}</a></li>)}
+                </ul>
+              </>
+            )}
+            <div class="actions">
+              {r !== 'noAndroid' && <a class="btn btn-primary" href={playUrl(lang)} rel="noopener">{ui.quiz.cta}</a>}
+              <button type="button" class="btn btn-outline" data-restart>{ui.quiz.restart}</button>
             </div>
           </div>
         ))
       }
     </div>
   </div>
-  <div class="wrap"><p class="note" role="note"><Icon name="alert" size={18} />{ui.safety.note}</p></div>
+</section>
+
+<!-- Remote care -->
+<section id="family" class="section alt">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">{ui.family.title}</h2>
+      <p class="lead">{ui.family.text}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={PANEL_URL}>{ui.family.panelCta}<Icon name="arrow" size={20} /></a>
+      </div>
+      <p class="fine">{ui.family.panelNote}</p>
+    </div>
+    <dl class="facts">
+      {
+        ui.family.bullets.map((b) => (
+          <div>
+            <dt>{b.t}</dt>
+            <dd>{b.d}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </section>
 
 <!-- Robi -->
 <section id="robi" class="section">
   <div class="wrap split reverse">
-    <div class="robi-visual" data-reveal aria-hidden="true">
-      <div class="robi-face">
-        <span class="eye"></span><span class="eye"></span>
-        <span class="mouth"></span>
-      </div>
-      <div class="bubble b1">{quote(ui.robi.bullets[0])}</div>
-      <div class="bubble b2">{quote(ui.robi.bullets[2])}</div>
+    <div class="robi-chat" aria-hidden="true">
+      {ui.robi.bullets.slice(0, 3).map((b) => <p class="bubble">{b.split(':')[0]}</p>)}
     </div>
-    <div data-reveal>
-      <p class="kicker">{ui.robi.kicker}</p>
+    <div>
       <h2 class="h2">{ui.robi.title}</h2>
       <p class="lead">{ui.robi.text}</p>
-      <ul class="checks">
-        {ui.robi.bullets.map((b) => <li><Icon name="check" size={20} />{b}</li>)}
+      <ul class="plain-list">
+        {ui.robi.bullets.map((b) => <li>{b}</li>)}
       </ul>
-      <p class="small muted">{ui.robi.note}</p>
+      <p class="fine">{ui.robi.note}</p>
     </div>
   </div>
 </section>
 
-<!-- Family -->
-<section id="family" class="section dark">
+<!-- Everything included -->
+<section id="features" class="section alt">
+  <div class="wrap">
+    <h2 class="h2">{ui.features.title}</h2>
+    <dl class="feature-list">
+      {
+        ui.features.items.map((f) => (
+          <div>
+            <dt>{f.t}</dt>
+            <dd>{f.d}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<!-- For professionals who recommend it -->
+<section id="pros" class="section">
   <div class="wrap split">
-    <div data-reveal>
-      <p class="kicker">{ui.family.kicker}</p>
-      <h2 class="h2">{ui.family.title}</h2>
-      <p class="lead">{ui.family.text}</p>
-      <a class="btn btn-light" href={PANEL_URL} rel="nofollow">{ui.family.panelCta}<Icon name="arrow" size={18} /></a>
-      <p class="small muted-light">{ui.family.panelNote}</p>
-    </div>
-    <div class="grid-2" data-reveal>
+    <div>
+      <h2 class="h2">{ui.pros.title}</h2>
+      <p class="lead">{ui.pros.lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={shareUrl} rel="noopener">{ui.pros.share}</a>
+        <button type="button" class="btn btn-outline" data-copy={homeUrl} data-copied={ui.pros.copied}>{ui.pros.copy}</button>
+      </div>
       {
-        ui.family.bullets.map((b, i) => (
-          <article class="feature">
-            <span class="tile glow"><Icon name={familyIcons[i]} /></span>
-            <h3>{b.t}</h3>
-            <p>{b.d}</p>
-          </article>
-        ))
+        proGuides.length > 0 && (
+          <>
+            <p class="label">{ui.pros.guides}</p>
+            <ul class="arrow-list">
+              {proGuides.map((l) => <li><a href={l.href}>{l.title}</a></li>)}
+            </ul>
+          </>
+        )
       }
     </div>
+    <dl class="facts">
+      {
+        ui.pros.points.map((p) => (
+          <div>
+            <dt>{p.t}</dt>
+            <dd>{p.d}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>
 
-<!-- Privacy -->
-<section id="privacy" class="section">
-  <div class="wrap">
-    <div class="section-head center" data-reveal>
-      <p class="kicker">{ui.privacy.kicker}</p>
-      <h2 class="h2">{ui.privacy.title}</h2>
-    </div>
-    <div class="grid-4">
-      {
-        ui.privacy.items.map((p, i) => (
-          <article class="card center" data-reveal>
-            <span class="tile soft"><Icon name={privacyIcons[i]} /></span>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-          </article>
-        ))
-      }
-    </div>
-    <p class="center"><a class="link" href={PRIVACY_URL}>{ui.privacy.link}<Icon name="chevron" size={16} /></a></p>
-  </div>
-</section>
-
-<!-- Getting started -->
-<section id="start" class="section tint">
-  <div class="wrap">
-    <div class="section-head center" data-reveal>
-      <p class="kicker">{ui.start.kicker}</p>
+<!-- Getting started and privacy -->
+<section id="start" class="section alt">
+  <div class="wrap split">
+    <div>
       <h2 class="h2">{ui.start.title}</h2>
+      <ol class="steps">
+        {ui.start.steps.map((s) => <li><strong>{s.t}.</strong> {s.d}</li>)}
+      </ol>
+      <div class="actions"><PlayBadge lang={lang} large /></div>
     </div>
-    <ol class="grid-3 start">
-      {
-        ui.start.steps.map((s, i) => (
-          <li class="card" data-reveal>
-            <span class="step-n big">{i + 1}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div>
+      <h2 class="h2">{ui.privacy.title}</h2>
+      <ul class="plain-list">
+        {ui.privacy.items.map((p) => <li><strong>{p.t}.</strong> {p.d}</li>)}
+      </ul>
+      <p><a class="text-link" href={PRIVACY_URL}>{ui.privacy.link}</a></p>
+    </div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section id="faq" class="section">
-  <div class="wrap narrow">
-    <div class="section-head center" data-reveal>
-      <p class="kicker">{ui.faq.kicker}</p>
-      <h2 class="h2">{ui.faq.title}</h2>
-    </div>
+  <div class="wrap split">
+    <h2 class="h2">{ui.faq.title}</h2>
     <div class="faq">
       {
         ui.faq.items.map((f, i) => (
           <details open={i === 0}>
-            <summary>
-              <h3>{f.q}</h3>
-              <Icon name="chevron" size={20} class="faq-chev" />
-            </summary>
+            <summary>{f.q}</summary>
             <p>{f.a}</p>
           </details>
         ))
@@ -321,36 +345,173 @@ const shots: Shot[] = ['inicio', 'apps', 'juegos', 'calendario', 'radio'];
   </div>
 </section>
 
-<!-- Latest articles -->
-{
-  latest.length > 0 && (
-    <section id="articles" class="section tint">
-      <div class="wrap">
-        <div class="section-head row-head" data-reveal>
-          <div>
-            <p class="kicker">{ui.latest.kicker}</p>
-            <h2 class="h2">{ui.latest.title}</h2>
-          </div>
-          <a class="link" href={blogPath(lang)}>
-            {ui.latest.all}
-            <Icon name="chevron" size={16} />
-          </a>
-        </div>
-        <div class="grid-3">
-          {latest.map((a) => (
-            <ArticleCard lang={lang} entry={a} />
-          ))}
-        </div>
+<!-- Articles -->
+<section id="guides" class="section alt">
+  <div class="wrap">
+    <div class="row-head">
+      <div>
+        <h2 class="h2">{ui.latest.title}</h2>
+        <p class="lead measure">{ui.latest.lead}</p>
       </div>
-    </section>
-  )
-}
+      <a class="btn btn-outline" href={blogPath(lang)}>{ui.latest.all}</a>
+    </div>
+    {
+      cats.length > 1 && (
+        <ul class="cat-links">
+          {cats.map((c) => (
+            <li><a href={`${blogPath(lang)}?cat=${c.id}`}>{c.name}<span>{c.n}</span></a></li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="article-grid">
+      {articles.slice(0, 3).map((a) => <ArticleCard lang={lang} entry={a} />)}
+    </div>
+  </div>
+</section>
 
-<!-- Final call to action -->
-<section class="section cta-final">
-  <div class="wrap narrow center" data-reveal>
-    <h2 class="h2">{ui.final.title}</h2>
-    <p class="lead">{ui.final.text}</p>
+<section class="final">
+  <div class="wrap final-row">
+    <div>
+      <h2 class="h2">{ui.final.title}</h2>
+      <p class="lead">{ui.final.text}</p>
+    </div>
     <PlayBadge lang={lang} large />
   </div>
 </section>
+
+<script>
+  // Screen tabs (WAI-ARIA tabs pattern: arrow keys move between tabs).
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (tab: HTMLButtonElement) =>
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const d = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = tabs[(i + d + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+  });
+
+  // SOS simulator: 5 presses within 4 s, a 5-second countdown, cancel. Nothing leaves the page.
+  document.querySelectorAll<HTMLElement>('[data-sos]').forEach((root) => {
+    const states = root.querySelectorAll<HTMLElement>('[data-state]');
+    const show = (name: string) => states.forEach((s) => (s.hidden = s.dataset.state !== name));
+    const dots = root.querySelectorAll('.presses i');
+    const msg = root.querySelector<HTMLElement>('[data-msg]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const countMsg = root.querySelector<HTMLElement>('[data-count-msg]')!;
+    const left = (n: number) => root.dataset.left!.replace('{n}', String(n));
+    let presses = 0;
+    let lastPress = 0;
+    let timer = 0;
+    const reset = () => {
+      clearInterval(timer);
+      presses = 0;
+      dots.forEach((d) => d.classList.remove('on'));
+      msg.textContent = left(5);
+      show('idle');
+      root.querySelector<HTMLElement>('[data-press]')!.focus();
+    };
+    root.querySelector('[data-press]')!.addEventListener('click', () => {
+      const now = performance.now();
+      if (now - lastPress > 4000) presses = 0;
+      lastPress = now;
+      presses++;
+      dots.forEach((d, i) => d.classList.toggle('on', i < presses));
+      msg.textContent = left(5 - presses);
+      if (presses < 5) return;
+      let n = 5;
+      const tick = () => {
+        count.textContent = String(n);
+        countMsg.textContent = root.dataset.counting!.replace('{n}', String(n));
+      };
+      tick();
+      show('count');
+      root.querySelector<HTMLElement>('[data-cancel]')!.focus();
+      timer = window.setInterval(() => {
+        n--;
+        tick();
+        if (n === 0) {
+          clearInterval(timer);
+          show('sent');
+        }
+      }, 1000);
+    });
+    root.querySelector('[data-cancel]')!.addEventListener('click', () => {
+      clearInterval(timer);
+      show('cancelled');
+    });
+    root.querySelectorAll('[data-again]').forEach((b) => b.addEventListener('click', reset));
+  });
+
+  // "Is it for my relative?" in four yes/no questions.
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((root) => {
+    const box = root.querySelector<HTMLElement>('[data-questions]')!;
+    const qs = [...root.querySelectorAll<HTMLElement>('[data-q]')];
+    const label = root.querySelector<HTMLElement>('[data-step-label]')!;
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const results = root.querySelectorAll<HTMLElement>('[data-result]');
+    let answers: boolean[] = [];
+    const render = (focus = false) => {
+      const i = answers.length;
+      results.forEach((r) => (r.hidden = true));
+      const done = (i >= 1 && !answers[0]) || i === qs.length;
+      box.hidden = done;
+      back.hidden = i === 0;
+      if (!done) {
+        qs.forEach((q, j) => (q.hidden = j !== i));
+        label.textContent = root.dataset.step!.replace('{n}', String(i + 1)).replace('{t}', String(qs.length));
+        if (focus) qs[i].querySelector('button')!.focus();
+        return;
+      }
+      const yes = answers.slice(1).filter(Boolean).length;
+      const id = !answers[0] ? 'noAndroid' : yes >= 2 ? 'strong' : yes === 1 ? 'some' : 'low';
+      const el = root.querySelector<HTMLElement>(`[data-result="${id}"]`)!;
+      el.hidden = false;
+      el.querySelector<HTMLElement>('h3')!.focus();
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach((b) =>
+      b.addEventListener('click', () => {
+        answers.push(b.dataset.answer === 'yes');
+        render(true);
+      })
+    );
+    back.addEventListener('click', () => {
+      answers.pop();
+      render(true);
+    });
+    root.querySelectorAll('[data-restart]').forEach((b) =>
+      b.addEventListener('click', () => {
+        answers = [];
+        render(true);
+      })
+    );
+    render();
+  });
+
+  // Copy the site link (for professionals who recommend it).
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        const old = b.textContent;
+        b.textContent = b.dataset.copied!;
+        setTimeout(() => (b.textContent = old), 2500);
+      } catch {
+        window.prompt('', b.dataset.copy!);
+      }
+    })
+  );
+</script>

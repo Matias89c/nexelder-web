@@ -31,6 +31,12 @@ for (const file of pages) {
   if (!desc) fail(file, 'missing meta description'); else if (desc.length > 170) fail(file, `description too long (${desc.length})`);
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(file, 'must have exactly one <h1>');
   for (const img of html.match(/<img\b[^>]*>/g) ?? []) if (!/\balt\b/.test(img)) fail(file, 'img without alt');
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
+    if (href.startsWith('key:')) fail(file, `unresolved ${href}`);
+    const path = href.startsWith(SITE) ? href.slice(SITE.length) : href;
+    // Pages only: /cuidador/, the legal pages and files are served by the panel project or public/.
+    if (path.startsWith('/') && path.endsWith('/') && !path.startsWith('/cuidador/') && !urls.has(SITE + path.split('#')[0])) fail(file, `broken link ${href}`);
+  }
   for (const s of html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) ?? []) {
     try { JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, '')); } catch { fail(file, 'invalid JSON-LD'); }
   }

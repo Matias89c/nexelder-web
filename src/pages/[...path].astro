@@ -59,6 +59,7 @@ let description = '';
 let alternates: Partial<Record<Lang, string>> = {};
 let jsonld: object[] = [org, website];
 let article: Article | undefined;
+let related: Article[] = [];
 let type: 'website' | 'article' = 'website';
 
 if (page.kind === 'home') {
@@ -110,6 +111,9 @@ if (page.kind === 'home') {
   );
 } else {
   article = mine.find((a) => slugOf(a) === page.slug)!;
+  // Same topic first, then the newest others.
+  const others = mine.filter((a) => a !== article);
+  related = [...others.filter((a) => a.data.category === article!.data.category), ...others.filter((a) => a.data.category !== article!.data.category)].slice(0, 3);
   type = 'article';
   title = `${article.data.title} · NexElder`;
   description = article.data.description;
@@ -148,7 +152,7 @@ if (page.kind === 'home') {
   published={article?.data.date}
   updated={article?.data.updated ?? article?.data.date}
 >
-  {page.kind === 'home' && <Home lang={lang} latest={mine.slice(0, 3)} />}
+  {page.kind === 'home' && <Home lang={lang} articles={mine} />}
   {page.kind === 'blog' && <Blog lang={lang} articles={mine} />}
-  {article && <ArticlePage lang={lang} entry={article} related={mine.filter((a) => a !== article).slice(0, 2)} />}
+  {article && <ArticlePage lang={lang} entry={article} related={related} />}
 </Base>
