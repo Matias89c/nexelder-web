@@ -1393,6 +1393,37 @@ a:hover {
   border-top: 1px solid var(--line);
   margin: 2.5em 0;
 }
+/* Phone screenshots: the images of one paragraph sit side by side; an italic line after them is the caption. */
+.prose p:has(> img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 240px));
+  justify-content: center;
+  gap: 18px;
+  margin: 1.6em 0 0.5em;
+}
+@media (max-width: 600px) {
+  .prose p:has(> img) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .prose p:has(> img:only-child) {
+    grid-template-columns: minmax(0, 220px);
+  }
+}
+.prose p > img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgb(20 23 43 / 0.12);
+  background: var(--alt);
+}
+.prose p:has(> img) + p:has(> em:only-child) {
+  margin-top: 0;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
 .prose code {
   font-size: 0.9em;
   background: var(--alt);

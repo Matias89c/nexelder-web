@@ -1,132 +1,240 @@
 ---
 key: primeros-pasos
-title: "NexElder installieren: Anleitung Schritt für Schritt"
-description: "NexElder installieren und einrichten, Schritt für Schritt: Kauf bei Google Play, Betreuermodus, Familie, Apps, SOS-Taste und „Handy einrichten“."
+title: "NexElder Schritt für Schritt einrichten: mit Bildern"
+description: "Anleitung mit echten Bildschirmfotos: NexElder einrichten, Betreuermodus, Familie, Apps, SOS, Fernsteuerung, die enthaltenen Spiele und warum es zu Senioren passt."
 date: 2026-11-27
-tags: [nexelder installieren, handy für senioren einrichten, seniorenhandy einrichten, betreuermodus, einfacher startbildschirm]
+updated: 2026-12-02
+tags: [nexelder installieren, handy für senioren einrichten, seniorenhandy einrichten, betreuermodus, spiele für senioren, einfacher startbildschirm]
 category: guide
 shot: apps
 ---
 
-Sie möchten das Handy Ihrer Mutter, Ihres Vaters oder Ihrer Großmutter vorbereiten? **NexElder zu installieren und einzurichten, passt gut in einen ruhigen Nachmittag.** Sie brauchen das Android-Handy Ihres Angehörigen, das Ladegerät, ein WLAN und, wenn möglich, die Person selbst neben sich am Tisch. Am besten gehen Sie in dieser Reihenfolge vor: kaufen und installieren, den Betreuermodus öffnen, die Familie eintragen, die Apps auswählen, das SOS einrichten und zum Schluss „Handy einrichten“ antippen.
+Wenn Sie das Handy Ihrer Mutter, Ihres Vaters oder Ihrer Großmutter vorbereiten, **passt die Einrichtung von NexElder in einen ruhigen Nachmittag**. Diese Anleitung folgt derselben Reihenfolge wie die App und zeigt jeden Bildschirm so, wie Sie ihn sehen werden: das Passwort für den Betreuermodus anlegen, Name und Aussehen festlegen, die Familie hinzufügen, die Apps auswählen, das SOS einrichten, den Betreuern Zugang geben und mit „Handy einrichten“ abschließen.
 
-In dieser Anleitung finden Sie jeden Schritt erklärt, dazu das, was Sie prüfen sollten, bevor Sie das Handy aus der Hand geben.
+Am Ende finden Sie alles, was der Betreuermodus kann, die Spiele in NexElder und was sich im Alltag Ihres Angehörigen ändert.
 
-## Bevor Sie anfangen: Was Sie brauchen
+## Bevor Sie anfangen: was Sie brauchen
 
-Legen Sie sich diese Dinge zurecht, bevor Sie etwas öffnen. Das erspart Ihnen später Hin und Her.
+- **Das Handy Ihres Angehörigen** mit Android 9 oder neuer. Jede Marke ist geeignet.
+- **Akku über der Hälfte** oder das Ladegerät eingesteckt, dazu **WLAN**.
+- **Das Google-Konto** des Handys funktioniert, damit Google Play geöffnet werden kann.
+- **Die Kontakte der Familie** sind bereits im Telefonbuch gespeichert, am besten mit Foto.
+- Ein **Passwort für den Betreuermodus**, das Sie sich merken und das Ihr Angehöriger nicht versehentlich eintippt.
 
-- **Das Handy Ihres Angehörigen** mit Android 9 oder neuer. Jede Marke ist geeignet. Sie brauchen kein besonderes Seniorenhandy und müssen nichts Ungewöhnliches am System verändern.
-- **Mehr als halb vollen Akku** oder das eingesteckte Ladegerät.
-- **WLAN**, um die App herunterzuladen.
-- **Das Google-Konto** auf dem Handy muss funktionieren, damit Google Play öffnet.
-- **Fotos der Familie** für den Startbildschirm. Sie können schon auf dem Handy sein oder vorher per WhatsApp geschickt werden.
-- **Die Telefonnummern** der Personen, die die SOS-Warnungen erhalten sollen.
-- Ein **Passwort für den Betreuermodus**, das Sie sich merken können und das Ihr Angehöriger nicht versehentlich eintippt.
+Und vor allem: **Erzählen Sie Ihrem Angehörigen, was Sie vorhaben**, und machen Sie es mit ihm oder ihr zusammen. Zu sehen, wie sich das eigene Handy verändert, schafft viel mehr Vertrauen, als es plötzlich anders vorzufinden.
 
-Und das Wichtigste: **Erzählen Sie Ihrem Angehörigen, was Sie vorhaben.** Wer sieht, wie sich das eigene Handy vor den eigenen Augen verändert, fasst viel mehr Vertrauen, als wenn es plötzlich anders aussieht.
+## Schritt 1: NexElder installieren und öffnen
 
-## Schritt 1: Bei Google Play kaufen und installieren
+[NexElder](/) wird wie jede andere App über **Google Play** installiert. Es ist eine **einmalige Zahlung**: kein Abo, keine Werbung und kein Konto, das angelegt werden muss. Beim ersten Öffnen erscheint ein einfacher Bildschirm, der genau darum bittet: dass ein Angehöriger die App einrichtet.
 
-[NexElder](/de/) installieren Sie über **Google Play**, wie jede andere App. Sie bezahlen **einmalig**: Es gibt kein Abo, keine Werbung und keine In-App-Käufe. Ein Benutzerkonto müssen Sie auch nicht anlegen.
+![Willkommensbildschirm von NexElder mit der Taste „Einrichtung starten“](../../../assets/guide/de/bienvenida.webp)
 
-1. Öffnen Sie Google Play auf dem Handy Ihres Angehörigen.
-2. Suchen Sie nach NexElder und tippen Sie auf Kaufen.
-3. Warten Sie, bis der Download fertig ist, und öffnen Sie die App.
+*Die Begrüßung: eine einzige Taste zum Starten.*
 
-Beim ersten Öffnen sehen Sie den Startbildschirm von NexElder. Er ist noch nicht persönlich eingerichtet. Das kommt jetzt.
+## Schritt 2: das Passwort für den Betreuermodus anlegen
 
-## Schritt 2: Den Betreuermodus öffnen und ein Passwort festlegen
+Mit „Einrichtung starten“ gelangen Sie in den **Betreuermodus**, den Teil der App, in dem alles eingestellt wird. Zuerst verlangt er ein **eigenes Passwort**, das sich von der PIN des Handys unterscheidet und mindestens 8 Zeichen hat. Grüne Haken bestätigen, dass es gültig ist und beide Eingaben übereinstimmen.
 
-Im **Betreuermodus** wird alles eingestellt. Er ist mit einem eigenen Passwort geschützt, damit Ihr Angehöriger nicht aus Versehen etwas verändert, wenn er den Bildschirm berührt.
+![Anlegen des Passworts für den Betreuermodus mit grünen Häkchen](../../../assets/guide/de/contrasena.webp) ![Hauptmenü des Betreuermodus](../../../assets/guide/de/cuidador-menu.webp)
 
-Wählen Sie ein Passwort, das Sie sich merken können, und notieren Sie es an einem sicheren Ort. Hilft noch ein anderes Familienmitglied beim Handy, teilen Sie das Passwort untereinander, aber nicht mit der älteren Person.
+*Links das Passwort, rechts das Menü des Betreuermodus, in Bereiche gegliedert.*
 
-Im Betreuermodus finden Sie **Einrichtungshilfen mit Häkchen ✓**. Sie zeigen, was schon erledigt ist und was noch fehlt. So müssen Sie nicht an alles selbst denken. Was Sie sperren sollten und was nicht, erklären wir im Artikel zum [Betreuermodus](key:modo-cuidador).
+Notieren Sie das Passwort an einem sicheren Ort. Wenn ein weiterer Angehöriger hilft, teilen Sie es untereinander, nicht mit der älteren Person. So ändert niemand versehentlich die Einstellungen. Mehr dazu in der Anleitung zum [Betreuermodus](key:modo-cuidador).
 
-### Als Erstes: der Name
+Später öffnen Sie ihn über **Hilfe → Betreuermodus** auf dem Startbildschirm.
 
-Tragen Sie den Namen ein, mit dem Ihr Angehöriger begrüßt werden möchte. Der Startbildschirm zeigt dann „Hallo, Carmen“, dazu Datum, Uhrzeit und das Wetter am Ort des Handys. Das wirkt wie eine Kleinigkeit, aber so fühlt sich das Telefon vom ersten Moment an vertraut an.
+## Schritt 3: Name und Aussehen
 
-## Schritt 3: Die Familie mit Foto eintragen
+Unter **Person und Aussehen** tragen Sie den Namen ein, mit dem Ihr Angehöriger begrüßt werden möchte: Der Startbildschirm zeigt dann „Hallo, Carmen“ neben Datum und Uhrzeit. Außerdem wählen Sie hier:
 
-Auf dem Startbildschirm ist Platz für **bis zu 6 Personen** mit Foto. Mit einem einzigen Tippen kann Ihr Angehöriger jede von ihnen anrufen, per WhatsApp anrufen oder einen Videoanruf starten.
+- **Hintergrundbild**, mit einem eigenen Foto oder der Farbe des Designs.
+- **Darstellung der Familie**: große runde Symbole oder Zeilen.
+- **Wetter auf dem Startbildschirm**, mit der Temperatur am Standort des Handys.
+- **Das Design**: *Hell*, sehr gut lesbar; *Glas*, mit großer Uhr und Feldern auf Farbe; oder *Kontrast*, mit schwarzem Hintergrund und riesigen Tasten für schlechtes Sehen.
 
-Tipps für Auswahl und Reihenfolge:
+![Auswahl des Designs: Hell, Glas und Kontrast](../../../assets/guide/de/aspecto.webp)
 
-- **Beginnen Sie mit der Person, die am häufigsten anruft** oder am nächsten wohnt.
-- **Nehmen Sie aktuelle Porträtfotos mit gutem Licht.** Ein Gruppenfoto oder eine Aufnahme aus der Ferne ist schwer zu erkennen.
-- **Schreiben Sie den Namen so, wie Ihr Angehöriger ihn sagt**: „Elena“, „Marcos“, „Meine Schwester Luisa“, nicht den vollen Namen aus dem Adressbuch.
-- Sie können die Familie **als große Karten oder als runde Symbole** anzeigen. Probieren Sie beides aus und fragen Sie, was besser zu erkennen ist.
+*Drei Designs für unterschiedliches Sehvermögen. Die Schriftgröße des Systems wird ebenfalls übernommen.*
 
-Wenn Sie fertig sind, bitten Sie Ihren Angehörigen, ein Foto anzutippen und jemanden anzurufen, der Bescheid weiß. So sehen Sie am besten, ob alles verstanden wurde.
+## Schritt 4: die Familie hinzufügen
 
-## Schritt 4: Apps auswählen und sortieren
+Tippen Sie unter **Familie** auf „Aus Kontakten hinzufügen“ und wählen Sie Personen aus dem Telefonbuch. **Bis zu 6** passen auf den Startbildschirm, in der Reihenfolge, die Sie festlegen. Jede Person hat eine eigene Karte, auf der Sie:
 
-NexElder kann **bis zu 22 Apps** anzeigen, die Sie auswählen und sortieren. Dass 22 Platz haben, heißt nicht, dass Sie alle Plätze füllen müssen. Weniger ist meistens mehr.
+- die **Verwandtschaft** eintragen („Tochter“, „Enkel“), die unter dem Foto steht;
+- festlegen, was die **große Taste auf der Karte** tut: normaler Anruf, WhatsApp-Anruf oder Videoanruf;
+- sie als **SOS-Kontakt** markieren, damit sie die Notfall-SMS und den Anruf erhält;
+- sie als **Betreuer** markieren, damit sie Befehle aus der Ferne senden kann und Inaktivitätswarnungen bekommt.
 
-Ein guter Anfang:
+![Familienliste mit drei Personen und ihren Rechten](../../../assets/guide/de/familia.webp) ![Karte eines Angehörigen: Verwandtschaft, Anruftaste und Rechte](../../../assets/guide/de/familiar.webp)
 
-1. **Telefon und Nachrichten**, immer ganz oben.
-2. **Kamera und Fotos**, um zu sehen, was die Familie schickt.
-3. **Uhr und Kalender**, mit Weckern wie „Tabletten“ oder „Arzt“.
-4. **WhatsApp**, wenn es schon genutzt wird.
-5. Was Freude macht: **Radio**, **Spiele** oder **Wetter**.
+*Die Familie in Reihenfolge und die Karte jeder Person mit ihren Rechten.*
 
-Lassen Sie weg, was nie geöffnet wird oder verwirrt. Im Betreuermodus können Sie es jederzeit später hinzufügen. Wenn Sie in Ruhe darüber nachdenken möchten, hilft Ihnen die Liste [welche Apps auf das Handy älterer Menschen gehören](key:apps-imprescindibles).
+Tipp: Beginnen Sie mit der Person, die am häufigsten anruft, und nehmen Sie aktuelle, gut beleuchtete Fotos vom Gesicht. Ein Gruppenfoto ist schwer zu erkennen.
 
-### Schriftgröße und Kontrast
+## Schritt 5: die Apps auswählen
 
-Stellen Sie bei dieser Gelegenheit auch die Schrift ein. Sie lässt sich bis **„Riesig“** vergrößern, und für Menschen mit schwächeren Augen gibt es ein **Design mit hohem Kontrast**. Texte können außerdem vorgelesen werden. Prüfen Sie die Einstellung gemeinsam mit Ihrem Angehörigen, in dem Abstand, in dem er das Handy normalerweise hält.
+Unter **Apps** tippen Sie zum Hinzufügen oder Entfernen. **Bis zu 22** passen auf den Startbildschirm, aber weniger ist meist besser. NexElder bringt eigene einfache Versionen von Telefon, Nachrichten, Kamera, Fotos, Kontakte, Wo ich bin, Uhr, Kalender, Rechner, Radio, Dateien, Einstellungen, Spiele und Robi mit. Darunter können Sie Apps hinzufügen, die schon auf dem Handy sind, etwa WhatsApp.
 
-## Schritt 5: SOS und Warnungen einrichten
+![Auswahl der Apps mit grünen Häkchen](../../../assets/guide/de/aplicaciones.webp)
 
-Dieser Teil gibt viel Sicherheit. Nehmen Sie sich dafür ein paar Minuten in Ruhe.
+*Die grünen Häkchen zeigen die Apps auf dem Startbildschirm. Mit „Startbildschirm ordnen“ verschieben Sie sie mit Pfeilen.*
 
-### SOS-Kontakte
+Wenn Sie in Ruhe überlegen möchten, hilft diese Liste: [welche Apps auf dem Handy eines älteren Menschen bleiben sollten](key:apps-imprescindibles).
 
-Tragen Sie **bis zu 5 SOS-Kontakte** ein. Bittet Ihr Angehöriger um Hilfe, entweder mit der roten Taste auf dem Startbildschirm oder durch **fünfmal Drücken der Ein-/Aus-Taste innerhalb von 4 Sekunden**, erscheint ein Countdown von 5 Sekunden mit „Das war ein Versehen“ zum Abbrechen. Danach wird eine SMS mit dem Standort verschickt, und die Kontakte werden nacheinander über Lautsprecher angerufen.
+## Schritt 6: SOS und Inaktivitätswarnung
 
-Wählen Sie Menschen, die ihr Handy meist griffbereit haben, und ordnen Sie sie in der Reihenfolge, in der sie angerufen werden sollen. Sagen Sie ihnen, dass sie auf der Liste stehen. Alle Einzelheiten finden Sie im Artikel zur [SOS-Taste](key:sos).
+Dieser Teil gibt viel Sicherheit, nehmen Sie sich ein paar Minuten Zeit.
 
-### Inaktivitätswarnung
+- **SOS mit 5 Tastendrücken**: Fünfmal hintereinander die Ein-/Aus-Taste drücken, auch bei gesperrtem Handy, startet einen Countdown von 5 Sekunden. Die rote **SOS**-Taste auf dem Startbildschirm macht dasselbe.
+- Während des Countdowns gibt es zwei riesige Tasten: **„Abbrechen, mir geht es gut“** und **„Jetzt benachrichtigen“**.
+- Bricht niemand ab, geht eine **SMS mit dem Standort** an die SOS-Kontakte, und sie werden nacheinander **über Lautsprecher** angerufen. War es ein Versehen, stoppt „Das war ein Versehen“ alles.
+- **Inaktivitätswarnung**: Wird das Handy 6, 12 oder 24 Stunden nicht benutzt, erhalten die Betreuer eine SMS mit Akkustand und Standort. Ruhezeiten zählen nicht.
 
-Wenn Sie möchten, schalten Sie die **Inaktivitätswarnung** ein: Wird das Handy für die von Ihnen gewählte Zeit nicht benutzt, geht eine Warnung an die Familie. Ruhezeiten werden beachtet, die Warnung kommt also nicht, während Ihr Angehöriger schläft. Überlegen Sie gemeinsam, welche Zeitspanne zum Tagesablauf passt.
+![Einstellungen für SOS und Inaktivität](../../../assets/guide/de/sos-ajustes.webp) ![SOS-Countdown mit „Abbrechen, mir geht es gut“ und „Jetzt benachrichtigen“](../../../assets/guide/de/sos-cuenta.webp)
 
-Denken Sie daran: Eine App auf dem Handy **ersetzt nicht den Notruf 112** und keinen professionellen Hausnotruf. Sie ist eine zusätzliche Hilfe, die von Akku und Empfang abhängt.
+*Die SOS-Einstellungen und der Countdown, den Ihr Angehöriger sieht, bevor die Warnung rausgeht.*
 
-## Schritt 6: „Handy einrichten“ antippen
+Android hat einen eigenen „Notfall-SOS“ mit 5 Tastendrücken, der den Notruf wählt. Die App erklärt, wie Sie ihn abschalten, damit nicht beide gleichzeitig auslösen. Alle Details finden Sie in den Anleitungen zur [SOS-Taste](key:sos) und zur [Inaktivitätswarnung](key:aviso-inactividad). Denken Sie daran: Eine App **ersetzt nicht den Notruf 112** und keinen professionellen Hausnotruf. Sie ist eine zusätzliche Hilfe, die von Akku und Empfang abhängt.
 
-Mit diesem Schritt wird NexElder zum Startbildschirm des Telefons. **„Handy einrichten“** legt die App als Startbildschirm und als Telefon-App fest und fragt nacheinander die nötigen Berechtigungen ab, zum Beispiel für Anrufe, SMS, Standort und Benachrichtigungen.
+## Schritt 7: Einwilligung und Betreuerzugang
 
-Bestätigen Sie eine nach der anderen und lesen Sie jeden Bildschirm. Das Aussehen hängt von der Handymarke ab, das Prinzip ist aber gleich. Warum eine Sicherheits-App so viele Berechtigungen braucht, erklären wir unter [Berechtigungen einer Sicherheits-App](key:permisos-explicados).
+SMS-Warnungen und Fernsteuerung **funktionieren nur, wenn Ihr Angehöriger zustimmt**. NexElder erklärt das auf einem klaren Bildschirm, „Ihre Privatsphäre“, den Sie zusammen lesen: was gesendet wird, wann und an wen. NexElder nimmt keine Anrufe auf, und niemand kann die Kamera sehen oder das Mikrofon abhören. Die Einwilligung lässt sich jederzeit zurückziehen.
 
-Möchten Sie eines Tages zum alten Startbildschirm zurück, gibt es im Betreuermodus **„Einfachen Modus verlassen“**. Damit wählen Sie jederzeit einen anderen Startbildschirm.
+Danach finden Sie unter **Betreuerzugang** alles, um das Handy von Ihrem aus zu steuern, **auch von einem iPhone**:
 
-### Achtung beim Energiesparen
+1. **Den Link** zum Betreuerbereich, mit einem QR-Code zum Öffnen mit der Kamera.
+2. **Benutzername und Passwort**: Der Benutzername ist Ihre Nummer (in Familie als Betreuer markiert), das Passwort ist eine **Fern-PIN**, die die App erzeugt.
+3. **Die Schritte auf Ihrem Handy**: Link öffnen, zum Startbildschirm hinzufügen und mit der Nummer Ihres Angehörigen und der PIN einrichten.
 
-Manche Hersteller beenden Apps im Hintergrund, um Akku zu sparen. Dadurch können Wecker oder Warnungen zu spät kommen. Bietet Ihnen das Handy an, NexElder vom Energiesparen auszunehmen, stimmen Sie zu. Bei den meisten Handys finden Sie das unter Einstellungen → Akku oder Einstellungen → Apps, die Bezeichnung ist aber je nach Hersteller anders.
+![Betreuerzugang mit QR-Code und Link zum Betreuerbereich](../../../assets/guide/de/acceso.webp) ![Benutzername, Fern-PIN und Nummer des Handys für den Betreuerbereich](../../../assets/guide/de/acceso-pin.webp)
+
+*Der Link mit QR-Code und die Daten für den Betreuerbereich. Die PIN im Bild ist ein Beispiel.*
+
+Es gibt keine Online-Konten: Der Betreuerbereich bereitet nur Nachrichten vor, und das Handy befolgt sie nur, wenn sie von der Nummer eines Betreuers mit der richtigen PIN kommen. Nach 5 falschen PINs in einer Stunde wird diese Nummer für eine Stunde gesperrt. Schritt für Schritt erklärt in [vom iPhone aus betreuen](key:cuidar-desde-iphone).
+
+## Schritt 8: „Handy einrichten“
+
+Dieser Schritt macht NexElder zum Startbildschirm des Handys. **„Handy einrichten“** ist eine Liste mit Häkchen: Startbildschirm, Telefon-App, Berechtigungen, SMS, Standort immer, SOS über dem Sperrbildschirm und Akku ohne Einschränkungen. Tippen Sie jede Zeile an, bestätigen Sie, was Android fragt, und das Häkchen wird grün.
+
+![Handy einrichten mit allen sieben Schritten erledigt](../../../assets/guide/de/preparar.webp)
+
+*„7 von 7 bereit“: Das Handy ist eingerichtet.*
+
+Hat die Marke des Handys einen eigenen Energiesparmodus, enthält die Liste Hinweise für diesen Hersteller. Warum eine Sicherheits-App so viele Berechtigungen braucht, erklären wir in [die Berechtigungen einer Sicherheits-App](key:permisos-explicados).
+
+Wenn Sie eines Tages zum alten Startbildschirm zurückwollen, gibt es im Betreuermodus **„Einfachen Modus verlassen“**.
+
+## Das Ergebnis: der Startbildschirm Ihres Angehörigen
+
+So sieht das Handy danach aus: die Begrüßung mit Namen, Datum, Wetter, die Familie mit Fotos und die Apps. Unten, immer griffbereit, **SOS** und **Hilfe**. Der Hilfe-Bildschirm erinnert daran, wie das Handy funktioniert, und hat eine große Taste, um den ersten Angehörigen anzurufen.
+
+![Startbildschirm von NexElder mit Begrüßung, Wetter, Familie und Apps](../../../assets/guide/de/inicio.webp) ![Hilfe-Bildschirm mit der Taste zum Anrufen eines Angehörigen](../../../assets/guide/de/ayuda.webp)
+
+*Startbildschirm und Hilfe. Die Home-Taste des Handys führt immer hierher zurück.*
+
+Fehlt eine Berechtigung, sagt der Startbildschirm das in klaren Worten, zum Beispiel „Das SOS kann Ihre Familie noch nicht benachrichtigen“, und erklärt, was zu tun ist.
+
+## Alles, was Sie im Betreuermodus einstellen können
+
+| Bereich | Wofür er da ist |
+| --- | --- |
+| Person und Aussehen | Name, Hintergrund, Design und Darstellung der Familie. |
+| Familie | Bis zu 6 Personen mit Foto, Verwandtschaft, Anruftaste, SOS und Betreuer. |
+| Apps und Startbildschirm ordnen | Welche Apps erscheinen (bis zu 22) und in welcher Reihenfolge. |
+| Beim Öffnen nach dem Passwort fragen | Nur wer das Passwort kennt, ändert die Einstellungen. |
+| Betreuerzugang | Link, QR-Code, Benutzername und PIN für den Betreuerbereich auf einem anderen Handy. |
+| SOS und Inaktivität | SOS mit 5 Tastendrücken, Warnung nach 6, 12 oder 24 h und Ruhezeiten. |
+| Fernsteuerung per WhatsApp | Befehle mit der PIN und eine Prüfung, ob alles bereit ist. |
+| Einwilligung | Die Zustimmung Ihres Angehörigen, jederzeit widerrufbar. |
+| Wer sich verbunden hat | Protokoll der empfangenen Befehle und automatisch angenommenen Anrufe. |
+| Robi | Der Begleiter, der spricht, mit dem KI-Dienst, den die Familie wählt. |
+| Handy einrichten und Einfachen Modus verlassen | Das Handy fertig machen oder zum alten Startbildschirm zurück. |
+
+### Befehle aus der Ferne
+
+Über den Betreuerbereich oder WhatsApp kann ein Betreuer Befehle mit der PIN senden. Die Befehlswörter sind in allen Sprachen gleich. Die App zeigt sie alle fertig geschrieben an und kann sie mit einer Taste an die Betreuer schicken:
+
+- **DONDE**: antwortet mit dem Standort auf einer Karte.
+- **SONAR**: klingelt 1 Minute lang, auch im Lautlos-Modus, um das Handy zu finden.
+- **ESTADO**: Akku, letzte Aktivität und Standort.
+- **LLAMAME**: bittet darum, Sie innerhalb von 30 Minuten zurückzurufen.
+- **VIDEO**, **VOZ** und **LLAMADA**: stellen die Taste eines Angehörigen auf Videoanruf, WhatsApp-Anruf oder normalen Anruf um.
+- **FIN** beendet eine Warnung, und die Antwort **OK** auf ein SOS heißt „ich kümmere mich“ und stoppt die Anrufe.
+
+![Liste der Befehle aus der Ferne mit der PIN](../../../assets/guide/de/ordenes.webp)
+
+*Die Befehle, fertig zum Kopieren. Die PIN im Bild ist ein Beispiel.*
+
+## Die Spiele in NexElder
+
+NexElder enthält **10 Spiele ohne Werbung und ohne Käufe**, mit großer Schrift, den Tasten **Tipp** und **Rückgängig** und drei Stufen: Leicht, Normal und Schwer. Spielstände werden automatisch gespeichert: Klingelt das Telefon, geht es danach genau dort weiter. Jeden Tag gibt es eine **Heutige Herausforderung**.
+
+| Spiel | Worum es geht |
+| --- | --- |
+| Mahjong | Paare gleicher, freier Steine finden. |
+| Solitär | Die Karten nach Farben ordnen, vom Ass bis zum König. |
+| Sudoku | Zahlen von 1 bis 9 eintragen, ohne Wiederholung. |
+| Rommé | Farbige Steine gegen das Handy. |
+| Blöcke | Fallende Teile einpassen und Reihen füllen. |
+| Schach | Eine Partie gegen das Handy, das je nach Stufe mehr oder weniger nachdenkt. |
+| Vier gewinnt | Vier Steine der eigenen Farbe in eine Reihe bringen. |
+| Brisca | Das spanische Kartenspiel gegen das Handy, auch zu viert. |
+| beJewel | Drei Juwelen verbinden: klassisch, Zen, Aufgaben und gegen die Zeit. |
+| Trio | Steine in die Ablage legen: drei gleiche verschwinden. |
+
+![Spieleliste mit der Heutigen Herausforderung](../../../assets/guide/de/juegos.webp) ![Stufe für Trio wählen: Leicht, Normal oder Schwer](../../../assets/guide/de/trio-nivel.webp) ![Eine Partie Trio](../../../assets/guide/de/juego-trio.webp)
+
+*Die Spieleliste, die Wahl der Stufe und eine Partie Trio.*
+
+![Eine Partie Sudoku](../../../assets/guide/de/juego-sudoku.webp) ![Eine Partie Solitär](../../../assets/guide/de/juego-solitario.webp) ![Eine Partie Mahjong](../../../assets/guide/de/juego-mahjong.webp)
+
+*Sudoku, Solitär und Mahjong.*
+
+![Eine Partie Schach](../../../assets/guide/de/juego-ajedrez.webp) ![Eine Partie Brisca](../../../assets/guide/de/juego-brisca.webp) ![Eine Partie Vier gewinnt](../../../assets/guide/de/juego-cuatro.webp)
+
+*Schach, Brisca und Vier gewinnt.*
+
+![Eine Partie Rommé](../../../assets/guide/de/juego-rummy.webp) ![Eine Partie Blöcke](../../../assets/guide/de/juego-bloques.webp) ![Die Spielarten von beJewel](../../../assets/guide/de/juego-bejewel.webp)
+
+*Rommé, Blöcke und die Spielarten von beJewel.*
+
+Spiele wirken keine Wunder, aber sie sind eine freundliche Art, die Zeit zu vertreiben, die Aufmerksamkeit zu üben und die Scheu vor dem Bildschirm zu verlieren. Mehr Ideen in [Handyspiele für das Gedächtnis](key:juegos-memoria).
+
+## Was sich im Alltag verbessert
+
+- **Weniger Schreckmomente und weniger Anrufe wie „Ich weiß nicht, was ich gedrückt habe“.** Die Einstellungen liegen hinter dem Passwort, und die Home-Taste führt immer zum selben Bildschirm.
+- **Anrufen heißt, ein Gesicht antippen.** Ohne im Telefonbuch zu suchen oder Nummern zu behalten.
+- **Große Anrufe über Lautsprecher**, mit klaren Tasten zum Auflegen, Stummschalten oder für die Tastatur.
+- **Echte Hilfe, wenn es darauf ankommt**: SOS mit Standort, Anrufe nacheinander und eine Warnung nach vielen Stunden ohne Nutzung.
+- **Ruhe für die Familie in der Ferne**, auch vom iPhone aus, ohne zusätzliche Installation.
+- **Gesellschaft und Unterhaltung**: Radio, Wetter, Kalender mit Erinnerungen, Spiele und Robi zum Plaudern.
+- **Das vertraute Handy**: kein Spezialgerät nötig, keine neue Nummer.
+
+## Warum ist NexElder eine gute Wahl für ältere Menschen?
+
+Es gibt mehrere Wege, einem älteren Menschen das Handy zu erleichtern: den einfachen Modus mancher Marken, ein Tastenhandy, den Hausnotruf oder einen Launcher wie NexElder. Jeder passt zu anderen Menschen, und wir vergleichen sie in Ruhe in [Launcher oder Seniorenhandy](key:launcher-vs-movil) und [Hausnotruf oder Handy-App](key:teleasistencia-o-app).
+
+Was NexElder in einer einzigen App vereint:
+
+- **Läuft auf fast jedem Android**, dem Handy, das Ihr Angehöriger schon hat.
+- **Einmalige Zahlung**, ohne Abo, Werbung oder In-App-Käufe.
+- **Alles bleibt auf dem Handy.** Es gibt keine Online-Konten, und Daten gehen nur in den Warnungen raus, denen Ihr Angehöriger zugestimmt hat.
+- **Sicherheit mit Einwilligung**: SOS, Inaktivität und Fernsteuerung, mit einer klaren Zustimmung, die sich widerrufen lässt.
+- **Für Betreuer gemacht**: Listen mit Häkchen, fertig geschriebene Befehle und Schutz gegen das Erraten der PIN.
+- **In 7 Sprachen verfügbar**: Spanisch, Englisch, Italienisch, Französisch, Deutsch, Katalanisch und Portugiesisch.
 
 ## Bevor Sie gehen: die Checkliste
 
-Geben Sie das Handy erst aus der Hand, wenn Sie das gemeinsam mit Ihrem Angehörigen ausprobiert haben:
-
-- [ ] Der Startbildschirm begrüßt mit dem richtigen Namen und zeigt Uhrzeit und Wetter.
-- [ ] Ein Tippen auf ein Familienfoto startet den Anruf ohne Probleme.
-- [ ] Ein Anruf von Ihnen kommt an und lässt sich auf dem großen Bildschirm mit Lautsprecher annehmen.
-- [ ] Sie machen einen **SOS-Test**, die Kontakte wissen Bescheid, und SMS und Anrufe kommen an.
-- [ ] Ein Testwecker klingelt, auch wenn das Handy stummgeschaltet ist.
-- [ ] Die Schrift ist ohne Brille gut lesbar, oder mit der Brille, die immer getragen wird.
+- [ ] Der Startbildschirm begrüßt mit Namen und zeigt Uhrzeit und Wetter.
+- [ ] Ein Tipp auf ein Familienfoto startet den Anruf richtig.
+- [ ] Ihr Angehöriger nimmt Ihren Anruf auf dem großen Bildschirm an, mit Lautsprecher.
+- [ ] Sie machen einen **SOS-Test** mit vorgewarnten Kontakten, und SMS und Anrufe kommen an.
+- [ ] „Handy einrichten“ zeigt **7 von 7 bereit**.
+- [ ] Sie haben den Betreuerbereich auf Ihrem Handy, und ein **ESTADO**-Befehl wird beantwortet.
 - [ ] Sie haben das Passwort für den Betreuermodus notiert.
 
-Wenn etwas nicht klappt, ist es besser, das jetzt zu merken als später in einem hektischen Moment.
-
-## Nach dem ersten Nachmittag
-
-In den ersten Tagen tauchen Fragen auf. Das ist ganz normal. Rufen Sie am nächsten Tag an und fragen Sie, was benutzt wurde und was schwerfiel. So erfahren Sie, ob eine App weg sollte, die Schrift größer werden muss oder die Familie anders sortiert werden sollte.
-
-Und wenn Sie weit weg wohnen: Mit dem **Betreuer-Panel** können Sie, mit dem Einverständnis Ihres Angehörigen, von Ihrem eigenen Handy aus den Standort oder den Akkustand abfragen oder das Handy klingeln lassen, auch von einem iPhone.
+Wenn etwas nicht klappt, finden Sie es besser jetzt heraus als in einem hektischen Moment.
 
 ## Kurz gesagt
 
-Das Handy eines älteren Angehörigen einzurichten, ist leichter mit einer festen Reihenfolge: installieren, mit dem Betreuermodus schützen, die Familie eintragen, wenige Apps auswählen, das SOS einrichten und mit „Handy einrichten“ abschließen. Testen Sie alles gemeinsam, bevor Sie gehen. Mit [NexElder](/de/) schaffen Sie das an einem Nachmittag und hinterlassen ein Telefon, das klar, vertraut und ganz das eigene ist.
+Das Handy eines älteren Angehörigen einzurichten ist einfach, wenn Sie der Reihenfolge der App folgen: Passwort, Name und Aussehen, Familie, Apps, SOS, Betreuerzugang und „Handy einrichten“. Testen Sie alles gemeinsam, bevor Sie gehen. Mit [NexElder](/) hinterlassen Sie ein klares, vertrautes Handy, das wirklich ihm oder ihr gehört, und Sie selbst haben die Ruhe, aus der Ferne helfen zu können.
